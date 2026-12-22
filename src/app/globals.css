@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    background-color: #070b14;
+    color: #f1f5f9;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Liquid water + subtle glitter shimmer hover effect */
+@keyframes waterGlitterSparkle {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.03) translate3d(2px, -2px, 0);
+  }
+}
+
+.water-glitter {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 260ms ease,
+    background-color 240ms ease;
+}
+
+.water-glitter::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(56, 189, 248, 0.14) 45%,
+    rgba(255, 255, 255, 0.18) 50%,
+    rgba(59, 130, 246, 0.14) 55%,
+    transparent 70%
+  );
+  transform: translateX(-110%) skewX(-12deg);
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.water-glitter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 18% 24%, rgba(186, 230, 253, 0.45) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 76% 30%, rgba(147, 197, 253, 0.45) 0.9px, transparent 1.5px),
+    radial-gradient(circle at 42% 72%, rgba(224, 242, 254, 0.4) 0.8px, transparent 1.4px),
+    radial-gradient(circle at 86% 78%, rgba(125, 211, 252, 0.42) 0.8px, transparent 1.5px),
+    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14), transparent 65%);
+  opacity: 0;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.water-glitter:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow:
+    0 8px 28px -8px rgba(56, 189, 248, 0.25),
+    inset 0 1px 0 0 rgba(186, 230, 253, 0.16);
+}
+
+.water-glitter:hover::before {
+  transform: translateX(115%) skewX(-12deg);
+}
+
+.water-glitter:hover::after {
+  opacity: 1;
+  animation: waterGlitterSparkle 2.4s ease-in-out infinite;
+}
+
+.water-glitter-active {
+  position: relative;
+  overflow: hidden;
+  color: #ffffff !important;
+  background-color: rgba(18, 33, 59, 0.72);
+  border-color: rgba(56, 189, 248, 0.5) !important;
+  box-shadow:
+    0 6px 24px -6px rgba(56, 189, 248, 0.32),
+    inset 0 1px 0 0 rgba(186, 230, 253, 0.22);
+}
+
+.water-glitter-active::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(56, 189, 248, 0.14) 45%,
+    rgba(255, 255, 255, 0.18) 50%,
+    rgba(59, 130, 246, 0.14) 55%,
+    transparent 70%
+  );
+  transform: translateX(-110%) skewX(-12deg);
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.water-glitter-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 18% 24%, rgba(186, 230, 253, 0.55) 0.9px, transparent 1.5px),
+    radial-gradient(circle at 76% 30%, rgba(147, 197, 253, 0.55) 1px, transparent 1.6px),
+    radial-gradient(circle at 42% 72%, rgba(224, 242, 254, 0.5) 0.9px, transparent 1.5px),
+    radial-gradient(circle at 86% 78%, rgba(125, 211, 252, 0.52) 0.9px, transparent 1.6px),
+    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.18), transparent 65%);
+  opacity: 1;
+  animation: waterGlitterSparkle 2.4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.water-glitter-active:hover::before {
+  transform: translateX(115%) skewX(-12deg);
+}
+
+.water-glitter-btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.water-glitter-btn::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background: linear-gradient(
+    115deg,
+    transparent 28%,
+    rgba(255, 255, 255, 0.24) 48%,
+    rgba(125, 211, 252, 0.28) 54%,
+    transparent 72%
+  );
+  transform: translateX(-115%) skewX(-14deg);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.water-glitter-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 22% 30%, rgba(255, 255, 255, 0.6) 0.7px, transparent 1.3px),
+    radial-gradient(circle at 72% 65%, rgba(186, 230, 253, 0.6) 0.7px, transparent 1.3px);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+.water-glitter-btn:hover {
+  box-shadow: 0 0 22px -4px rgba(56, 189, 248, 0.45);
+}
+
+.water-glitter-btn:hover::before {
+  transform: translateX(120%) skewX(-14deg);
+}
+
+.water-glitter-btn:hover::after {
+  opacity: 1;
+}
+
+/* Custom sleek dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}

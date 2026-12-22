@@ -1,0 +1,178 @@
+import mongoose, { type ClientSession, type Mongoose } from "mongoose";
+import { ensureLocalReplicaSetRunning } from "./local-rs-bootstrap";
+
+export type TransactionMode = "replica_set_transaction" | "standalone_fallback";
+
+export class TransactionUnsupportedError extends Error {
+  code = "TRANSACTIONS_UNSUPPORTED";
+  constructor(message: string) {
+    super(message);
+    this.name = "TransactionUnsupportedError";
+  }
+}
+
+interface MongooseGlobalCache {
+  conn: Mongoose | null;
+  promise: Promise<Mongoose> | null;
+  txSupported: boolean | null;
+  topologySummary: {
+    isReplicaSet: boolean;
+    setName: string | null;
+    host: string | null;
+  } | null;
+}
+
+declare global {
+  // eslint-disable-next-line no-var
+  var __prowiderMongooseCache: MongooseGlobalCache | undefined;
+}
+
+const cached: MongooseGlobalCache =
+  globalThis.__prowiderMongooseCache ?? {
+    conn: null,
+    promise: null,
+    txSupported: null,
+    topologySummary: null,
+  };
+
+globalThis.__prowiderMongooseCache = cached;
+
+function getMongoUri(): string {
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    throw new Error(
+      "MONGODB_URI environment variable is not configured. Check your .env.local or deployment environment."
+    );
+  }
+  return uri;
+}
+
+export async function connectToDatabase(): Promise<Mongoose> {
+  if (cached.conn && mongoose.connection.readyState === 1) {
+    return cached.conn;
+  }
+
+  if (!cached.promise) {
+    const uri = getMongoUri();
+    cached.promise = (async () => {
+      await ensureLocalReplicaSetRunning();
+      const conn = await mongoose.connect(uri, {
+        bufferCommands: false,
+        maxPoolSize: 25,
+        minPoolSize: 2,
+        serverSelectionTimeoutMS: 8000,
+        socketTimeoutMS: 45000,
+      });
+      cached.txSupported = null;
+      cached.topologySummary = null;
+
+      if (
+        process.env.NODE_ENV !== "production" &&
+        process.env.NODE_ENV !== "test" &&
+        process.env.ADMIN_SEED_EMAIL &&
+        process.env.ADMIN_SEED_PASSWORD
+      ) {
+        try {
+          const { Admin } = await import("@/models/Admin");
+          const count = await Admin.estimatedDocumentCount();
+          if (count === 0) {
+            const { seedDatabase } = await import("@/services/seed.service");
+            await seedDatabase();
+            console.log("[prowider:dev] Auto-seeded initial admin, services, and providers.");
+          }
+        } catch (err) {
+          console.warn("[prowider:dev] Auto-seed check skipped:", err);
+        }
+      }
+
+      return conn;
+    })().catch((err) => {
+      cached.promise = null;
+      throw err;
+    });
+  }
+
+  cached.conn = await cached.promise;
+  return cached.conn;
+}
+
+export async function inspectMongoTopology(): Promise<{
+  isReplicaSet: boolean;
+  setName: string | null;
+  host: string | null;
+}> {
+  await connectToDatabase();
+  if (cached.topologySummary) {
+    return cached.topologySummary;
+  }
+
+  const db = mongoose.connection.db;
+  if (!db) {
+    return { isReplicaSet: false, setName: null, host: null };
+  }
+
+  try {
+    const hello = await db.admin().command({ hello: 1 });
+    const isReplicaSet = Boolean(hello?.setName) || hello?.msg === "isdbgrid";
+    const summary = {
+      isReplicaSet,
+      setName: (hello?.setName as string) || null,
+      host: (hello?.me as string) || mongoose.connection.host || null,
+    };
+    cached.txSupported = isReplicaSet;
+    cached.topologySummary = summary;
+    return summary;
+  } catch {
+    return { isReplicaSet: false, setName: null, host: mongoose.connection.host || null };
+  }
+}
+
+export async function supportsTransactions(): Promise<boolean> {
+  if (cached.txSupported !== null) {
+    return cached.txSupported;
+  }
+  const topology = await inspectMongoTopology();
+  return topology.isReplicaSet;
+}
+
+export async function runInTransaction<T>(
+  operation: (session: ClientSession | null, mode: TransactionMode) => Promise<T>
+): Promise<T> {
+  await connectToDatabase();
+  const txReady = await supportsTransactions();
+
+  if (txReady) {
+    const session = await mongoose.startSession();
+    try {
+      let result!: T;
+      await session.withTransaction(
+        async () => {
+          result = await operation(session, "replica_set_transaction");
+        },
+        {
+          readConcern: { level: "snapshot" },
+          writeConcern: { w: "majority" },
+          readPreference: "primary",
+        }
+      );
+      return result;
+    } finally {
+      await session.endSession();
+    }
+  }
+
+  if (process.env.ALLOW_STANDALONE_FALLBACK === "true") {
+    return operation(null, "standalone_fallback");
+  }
+
+  throw new TransactionUnsupportedError(
+    "MongoDB multi-document transactions require a replica set (MongoDB Atlas or local replica set). Start a local replica set with 'npm run db:local-rs' or enable ALLOW_STANDALONE_FALLBACK=true only for non-transactional local dev."
+  );
+}
+
+export function resetCachedMongoState(): void {
+  cached.conn = null;
+  cached.promise = null;
+  cached.txSupported = null;
+  cached.topologySummary = null;
+}
