@@ -261,7 +261,7 @@ export default function AdminServicesPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[26px] font-bold tracking-tight text-white">
+          <h1 className="text-[26px] font-bold tracking-tight text-white max-sm:text-[22px]">
             Service Management
           </h1>
           <p className="mt-0.5 text-[13px] text-ink-secondary">
@@ -269,7 +269,7 @@ export default function AdminServicesPage() {
             form.
           </p>
         </div>
-        <Button onClick={openCreateModal}>
+        <Button onClick={openCreateModal} className="max-sm:w-full">
           <Plus className="h-4 w-4" />
           Add Service
         </Button>
@@ -277,7 +277,7 @@ export default function AdminServicesPage() {
 
       <Card>
         <div className="flex flex-wrap items-center gap-3 p-4">
-          <div className="relative min-w-[220px] flex-1">
+          <div className="relative min-w-[220px] flex-1 max-sm:min-w-0 max-sm:basis-full">
             <Search className="absolute left-3 top-2.5 h-4 w-4 text-ink-secondary" />
             <Input
               placeholder="Search services by name, slug, or description..."
@@ -295,7 +295,7 @@ export default function AdminServicesPage() {
               setStatusFilter(e.target.value);
               setPage(1);
             }}
-            className="w-44"
+            className="w-44 max-sm:w-full"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active</option>

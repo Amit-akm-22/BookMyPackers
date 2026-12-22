@@ -18,12 +18,12 @@ export function Pagination({
   if (total === 0) return null;
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-surface-border px-5 py-3 text-[12px] text-ink-secondary">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-surface-border px-5 py-3 text-[12px] text-ink-secondary max-sm:px-4">
       <span className="tabular-nums">
         Page <strong className="text-ink-main">{page}</strong> of{" "}
         <strong className="text-ink-main">{totalPages}</strong> ({total} total records)
       </span>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 max-sm:w-full max-sm:justify-between">
         <Button
           variant="outline"
           size="sm"

@@ -120,7 +120,7 @@ export default function AdminPaymentsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[26px] font-bold tracking-tight text-white">
+          <h1 className="text-[26px] font-bold tracking-tight text-white max-sm:text-[22px]">
             Payments & Webhook Security Ledger
           </h1>
           <p className="mt-0.5 text-[13px] text-ink-secondary">
@@ -128,14 +128,14 @@ export default function AdminPaymentsPage() {
             webhook rejections.
           </p>
         </div>
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 max-sm:w-full max-sm:flex-wrap">
           <Select
             value={statusFilter}
             onChange={(e) => {
               setStatusFilter(e.target.value);
               setPage(1);
             }}
-            className="w-40"
+            className="w-40 max-sm:min-w-0 max-sm:flex-1"
           >
             <option value="all">All Payments</option>
             <option value="pending">Pending</option>

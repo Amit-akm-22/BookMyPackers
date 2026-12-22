@@ -86,9 +86,9 @@ export function LeadsTrendChart({
                 );
               })}
             </div>
-            <div className="flex items-center justify-between text-[11px] text-ink-secondary">
+            <div className="flex items-center justify-between text-[11px] text-ink-secondary max-sm:flex-wrap max-sm:gap-2">
               <span>{data[0]?.date}</span>
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-4 max-sm:flex-wrap max-sm:gap-3">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-sm bg-brand-primary" />
                   Allocated
@@ -150,22 +150,22 @@ export function AllocationOutcomeCard({
           ) : null}
         </div>
 
-        <div className="grid grid-cols-3 gap-3 text-[12px]">
-          <div className="rounded-lg border border-surface-border bg-surface-bg p-3">
+        <div className="grid grid-cols-3 gap-3 text-[12px] max-sm:gap-2">
+          <div className="rounded-lg border border-surface-border bg-surface-bg p-3 max-sm:p-2.5">
             <p className="text-ink-secondary">Allocated</p>
-            <p className="mt-1 text-[18px] font-bold text-emerald-400 tabular-nums">
+            <p className="mt-1 text-[18px] font-bold text-emerald-400 tabular-nums max-sm:text-[16px]">
               {outcome.allocated}
             </p>
           </div>
-          <div className="rounded-lg border border-surface-border bg-surface-bg p-3">
+          <div className="rounded-lg border border-surface-border bg-surface-bg p-3 max-sm:p-2.5">
             <p className="text-ink-secondary">Pending</p>
-            <p className="mt-1 text-[18px] font-bold text-amber-400 tabular-nums">
+            <p className="mt-1 text-[18px] font-bold text-amber-400 tabular-nums max-sm:text-[16px]">
               {outcome.pendingAllocation + outcome.pending}
             </p>
           </div>
-          <div className="rounded-lg border border-surface-border bg-surface-bg p-3">
+          <div className="rounded-lg border border-surface-border bg-surface-bg p-3 max-sm:p-2.5">
             <p className="text-ink-secondary">Failed</p>
-            <p className="mt-1 text-[18px] font-bold text-red-400 tabular-nums">
+            <p className="mt-1 text-[18px] font-bold text-red-400 tabular-nums max-sm:text-[16px]">
               {outcome.failed}
             </p>
           </div>
@@ -196,7 +196,7 @@ export function ServiceDistributionCard({
           <div className="space-y-4">
             {items.map((svc) => (
               <div key={String(svc.serviceId)} className="space-y-1.5">
-                <div className="flex items-center justify-between text-[13px]">
+                <div className="flex items-center justify-between text-[13px] max-sm:flex-wrap max-sm:gap-x-3 max-sm:gap-y-0.5">
                   <span className="font-medium text-white">{svc.serviceName}</span>
                   <span className="text-[12px] text-ink-secondary tabular-nums">
                     <strong className="text-white">{svc.total}</strong> total ({svc.allocated}{" "}

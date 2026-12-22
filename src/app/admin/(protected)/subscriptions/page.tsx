@@ -142,7 +142,7 @@ export default function AdminSubscriptionsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[26px] font-bold tracking-tight text-white">
+          <h1 className="text-[26px] font-bold tracking-tight text-white max-sm:text-[22px]">
             Subscription Management
           </h1>
           <p className="mt-0.5 text-[13px] text-ink-secondary">
@@ -150,14 +150,14 @@ export default function AdminSubscriptionsPage() {
             webhooks.
           </p>
         </div>
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 max-sm:w-full max-sm:flex-wrap">
           <Link
             href="/admin/payments"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card px-3.5 text-[13px] font-medium text-ink-main hover:bg-surface-elevated"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-surface-border bg-surface-card px-3.5 text-[13px] font-medium text-ink-main hover:bg-surface-elevated max-sm:flex-1 max-sm:justify-center"
           >
             View Payments & Webhooks
           </Link>
-          <Button onClick={() => setCreateOpen(true)}>
+          <Button onClick={() => setCreateOpen(true)} className="max-sm:flex-1">
             <Plus className="h-4 w-4" />
             Initiate Subscription
           </Button>
@@ -182,7 +182,7 @@ export default function AdminSubscriptionsPage() {
               setStatusFilter(e.target.value);
               setPage(1);
             }}
-            className="w-44"
+            className="w-44 max-sm:w-full"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active</option>

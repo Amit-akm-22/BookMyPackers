@@ -128,7 +128,7 @@ export default function AdminAllocationsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[26px] font-bold tracking-tight text-white">
+          <h1 className="text-[26px] font-bold tracking-tight text-white max-sm:text-[22px]">
             Lead Allocations & Rotation Engine
           </h1>
           <p className="mt-0.5 text-[13px] text-ink-secondary">
@@ -136,7 +136,7 @@ export default function AdminAllocationsPage() {
             recovery queues.
           </p>
         </div>
-        <Button variant="outline" onClick={loadData}>
+        <Button variant="outline" onClick={loadData} className="max-sm:w-full">
           <RefreshCw className="h-4 w-4" />
           Refresh
         </Button>
@@ -182,7 +182,7 @@ export default function AdminAllocationsPage() {
                       .map((h, i) => (
                         <div
                           key={i}
-                          className="flex items-center justify-between rounded bg-surface-bg px-2 py-1"
+                          className="flex items-center justify-between rounded bg-surface-bg px-2 py-1 max-sm:flex-wrap max-sm:gap-2"
                         >
                           <span className="font-mono text-ink-secondary">{h.leadCode}</span>
                           <span className="font-mono font-semibold text-blue-400">

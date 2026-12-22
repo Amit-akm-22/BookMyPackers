@@ -416,45 +416,48 @@ export function AdminShell({
             className="fixed inset-0 bg-black/70"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 h-full w-64 border-r border-surface-border bg-surface-card shadow-elevated">
+          <aside className="relative z-10 h-full w-64 max-w-[82vw] border-r border-surface-border bg-surface-card shadow-elevated">
             {sidebarContent}
           </aside>
         </div>
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-surface-border bg-surface-card/90 px-4 backdrop-blur-md sm:px-6">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-surface-border bg-surface-card/90 px-4 backdrop-blur-md sm:px-6 max-sm:gap-2 max-sm:px-3">
+          <div className="flex items-center gap-3 max-sm:min-w-0 max-sm:gap-2">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-lg border border-surface-border p-1.5 text-ink-main hover:bg-surface-elevated lg:hidden"
+              className="rounded-lg border border-surface-border p-1.5 text-ink-main hover:bg-surface-elevated lg:hidden max-sm:shrink-0"
               aria-label="Open menu"
             >
               <Menu className="h-4 w-4" />
             </button>
 
-            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px]">
-              {breadcrumbs.map((crumb, idx) => (
-                <React.Fragment key={crumb.href + idx}>
-                  {idx > 0 ? <span className="text-slate-600">/</span> : null}
-                  <Link
-                    href={crumb.href}
-                    className={cn(
-                      "transition hover:text-blue-400",
-                      idx === breadcrumbs.length - 1
-                        ? "font-semibold text-white"
-                        : "text-ink-secondary"
-                    )}
-                  >
-                    {crumb.label}
-                  </Link>
-                </React.Fragment>
-              ))}
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px] max-sm:min-w-0">
+              {breadcrumbs.map((crumb, idx) => {
+                const isLast = idx === breadcrumbs.length - 1;
+                return (
+                  <React.Fragment key={crumb.href + idx}>
+                    {idx > 0 ? <span className="text-slate-600 max-sm:hidden">/</span> : null}
+                    <Link
+                      href={crumb.href}
+                      className={cn(
+                        "transition hover:text-blue-400 max-sm:truncate",
+                        isLast
+                          ? "font-semibold text-white"
+                          : "text-ink-secondary max-sm:hidden"
+                      )}
+                    >
+                      {crumb.label}
+                    </Link>
+                  </React.Fragment>
+                );
+              })}
             </nav>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 max-sm:shrink-0 max-sm:gap-2">
             <div
               className="hidden items-center gap-1.5 rounded-full border border-surface-border bg-surface-bg px-2.5 py-1 text-[11px] font-medium sm:flex"
               title={
@@ -505,7 +508,7 @@ export function AdminShell({
               </button>
 
               {notifOpen ? (
-                <div className="absolute right-0 mt-2 w-80 rounded-xl border border-surface-border bg-surface-card shadow-elevated">
+                <div className="absolute right-0 mt-2 w-80 rounded-xl border border-surface-border bg-surface-card shadow-elevated max-sm:fixed max-sm:left-3 max-sm:right-3 max-sm:top-[4.25rem] max-sm:z-30 max-sm:mt-0 max-sm:w-auto">
                   <div className="flex items-center justify-between border-b border-surface-border px-4 py-2.5">
                     <span className="text-[13px] font-semibold text-white">
                       Recent Notifications
@@ -598,7 +601,7 @@ export function AdminShell({
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6">{children}</main>
+        <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6 max-sm:p-3">{children}</main>
       </div>
     </div>
   );

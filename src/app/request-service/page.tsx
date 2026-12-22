@@ -9,14 +9,14 @@ export default function RequestServicePage() {
     <div className="min-h-screen bg-surface-bg text-ink-main">
       <PublicHeader />
 
-      <main className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6">
+      <main className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6 max-sm:space-y-6 max-sm:py-6">
         <CustomerRequestsTracker />
 
         <div>
           <p className="text-[12px] font-semibold uppercase tracking-wider text-blue-400">
             Customer Service Request
           </p>
-          <h1 className="mt-1 text-[28px] font-bold tracking-tight text-white">
+          <h1 className="mt-1 text-[28px] font-bold tracking-tight text-white max-sm:text-[22px]">
             Request a Verified Service Provider
           </h1>
           <p className="mt-1.5 text-[14px] text-ink-secondary">

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 185" width="900" height="185" fill="none">
+  <defs>
+    <linearGradient id="txBg" x1="0" y1="0" x2="900" y2="185" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070C18"/>
+      <stop offset="100%" stop-color="#0C162C"/>
+    </linearGradient>
+    <linearGradient id="stepCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#152444"/>
+      <stop offset="100%" stop-color="#0C1427"/>
+    </linearGradient>
+    <style>
+      @keyframes stream { to { stroke-dashoffset: -32; } }
+      .flow { stroke-dasharray: 6 6; animation: stream 1.2s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="900" height="185" rx="16" fill="url(#txBg)" stroke="#1E3A5F" stroke-width="1.3"/>
+  <g font-family="Inter, Segoe UI, system-ui, sans-serif">
+    <text x="26" y="30" fill="#93C5FD" font-size="11.5" font-weight="700" letter-spacing="0.6">ATOMIC MONGODB TRANSACTION PIPELINE (READ: SNAPSHOT • WRITE: MAJORITY)</text>
+
+    <!-- Animated Connectors -->
+    <line x1="210" y1="88" x2="246" y2="88" stroke="#38BDF8" stroke-width="2" class="flow"/>
+    <line x1="428" y1="88" x2="464" y2="88" stroke="#38BDF8" stroke-width="2" class="flow"/>
+    <line x1="646" y1="88" x2="682" y2="88" stroke="#34D399" stroke-width="2" class="flow"/>
+
+    <!-- Step 1 -->
+    <rect x="26" y="48" width="184" height="80" rx="12" fill="url(#stepCard)" stroke="#2563EB" stroke-opacity="0.65"/>
+    <rect x="38" y="59" width="22" height="22" rx="6" fill="#2563EB"/>
+    <text x="49" y="74" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">1</text>
+    <text x="68" y="74" fill="#FFFFFF" font-size="12.5" font-weight="700">Guard &amp; Dedup</text>
+    <text x="38" y="97" fill="#94A3B8" font-size="10.5">Active service verify +</text>
+    <text x="38" y="112" fill="#7DD3FC" font-size="10.5" font-weight="600">unique mobile+serviceId</text>
+
+    <!-- Step 2 -->
+    <rect x="246" y="48" width="182" height="80" rx="12" fill="url(#stepCard)" stroke="#3B82F6" stroke-opacity="0.65"/>
+    <rect x="258" y="59" width="22" height="22" rx="6" fill="#3B82F6"/>
+    <text x="269" y="74" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">2</text>
+    <text x="288" y="74" fill="#FFFFFF" font-size="12.5" font-weight="700">Select Trio</text>
+    <text x="258" y="97" fill="#94A3B8" font-size="10.5">Mandatory lock + persistent</text>
+    <text x="258" y="112" fill="#93C5FD" font-size="10.5" font-weight="600">round-robin RotationState</text>
+
+    <!-- Step 3 -->
+    <rect x="464" y="48" width="182" height="80" rx="12" fill="url(#stepCard)" stroke="#38BDF8" stroke-opacity="0.65"/>
+    <rect x="476" y="59" width="22" height="22" rx="6" fill="#0284C7"/>
+    <text x="487" y="74" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">3</text>
+    <text x="506" y="74" fill="#FFFFFF" font-size="12.5" font-weight="700">Atomic Reserve</text>
+    <text x="476" y="97" fill="#94A3B8" font-size="10.5">$lt monthlyLeadQuota</text>
+    <text x="476" y="112" fill="#7DD3FC" font-size="10.5" font-weight="600">$inc +1 &amp; LeadAssignment</text>
+
+    <!-- Step 4 -->
+    <rect x="682" y="48" width="192" height="80" rx="12" fill="url(#stepCard)" stroke="#10B981" stroke-opacity="0.7"/>
+    <rect x="694" y="59" width="22" height="22" rx="6" fill="#059669"/>
+    <text x="705" y="74" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">4</text>
+    <text x="724" y="74" fill="#FFFFFF" font-size="12.5" font-weight="700">Commit &amp; Outbox</text>
+    <text x="694" y="97" fill="#94A3B8" font-size="10.5">3x Notifications + AuditLog</text>
+    <text x="694" y="112" fill="#6EE7B7" font-size="10.5" font-weight="600">+ Live Admin Event</text>
+
+    <!-- Rollback Footer -->
+    <rect x="26" y="142" width="848" height="28" rx="8" fill="#091122" stroke="#1E293B"/>
+    <circle cx="42" cy="156" r="3.5" fill="#F59E0B">
+      <animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="54" y="160" fill="#CBD5E1" font-size="11" font-weight="500">
+      Failure Rule: If any mandatory provider is inactive or quota-full, transaction aborts cleanly (0 partial writes) and queues as Pending Allocation.
+    </text>
+  </g>
+</svg>

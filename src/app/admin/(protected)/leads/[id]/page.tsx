@@ -364,7 +364,7 @@ export default function AdminLeadDetailPage() {
               <CardTitle>Enquiry Summary</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 text-[13px]">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3 max-sm:grid-cols-1">
                 <div>
                   <span className="text-[11px] uppercase text-ink-secondary">Customer</span>
                   <p className="font-semibold text-white">{lead.customerName}</p>
@@ -411,18 +411,18 @@ export default function AdminLeadDetailPage() {
                 lead.assignedProviders.map((p) => (
                   <div
                     key={p._id}
-                    className="flex items-center justify-between rounded-lg border border-surface-border bg-surface-bg p-3"
+                    className="flex items-center justify-between rounded-lg border border-surface-border bg-surface-bg p-3 max-sm:flex-wrap max-sm:gap-2"
                   >
-                    <div>
+                    <div className="max-sm:min-w-0">
                       <Link
                         href={`/admin/providers/${p._id}`}
                         className="font-mono text-[12px] font-bold text-blue-400 hover:underline"
                       >
                         {p.providerCode} — {p.name}
                       </Link>
-                      <p className="text-[12px] text-ink-secondary">{p.businessName}</p>
+                      <p className="text-[12px] text-ink-secondary max-sm:truncate">{p.businessName}</p>
                     </div>
-                    <div className="text-right text-[11px]">
+                    <div className="text-right text-[11px] max-sm:shrink-0">
                       {mandatoryIds.includes(p._id) ? (
                         <Badge variant="info">Mandatory</Badge>
                       ) : (

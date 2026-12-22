@@ -316,7 +316,7 @@ export default function AdminTestToolsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[26px] font-bold tracking-tight text-white">
+          <h1 className="text-[26px] font-bold tracking-tight text-white max-sm:text-[22px]">
             Operational Testing & Simulation Workbench
           </h1>
           <p className="mt-0.5 text-[13px] text-ink-secondary">
@@ -324,7 +324,7 @@ export default function AdminTestToolsPage() {
             state, and HMAC webhook security.
           </p>
         </div>
-        <Button variant="outline" onClick={loadSnapshot}>
+        <Button variant="outline" onClick={loadSnapshot} className="max-sm:w-full">
           <RefreshCw className="h-4 w-4" />
           Sync Live DB State
         </Button>
@@ -444,7 +444,7 @@ export default function AdminTestToolsPage() {
                 <Select
                   value={selectedProviderId}
                   onChange={(e) => setSelectedProviderId(e.target.value)}
-                  className="w-52"
+                  className="w-52 max-sm:w-full"
                 >
                   {snapshot?.providers.map((p) => (
                     <option key={p._id} value={p._id}>
@@ -497,13 +497,14 @@ export default function AdminTestToolsPage() {
                 size="sm"
                 loading={busyAction === "sim-pay"}
                 onClick={runSimulatePayment}
+                className="max-sm:w-full"
               >
                 1. Create Pending Payment ({snapshot?.providers.find((p) => p._id === selectedProviderId)?.providerCode || "Provider"})
               </Button>
               <Select
                 value={selectedPaymentRef}
                 onChange={(e) => setSelectedPaymentRef(e.target.value)}
-                className="w-56"
+                className="w-56 max-sm:w-full"
               >
                 <option value="">Select payment reference...</option>
                 {snapshot?.pendingPayments.map((pay) => (

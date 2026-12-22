@@ -99,7 +99,7 @@ export default function AdminNotificationsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[26px] font-bold tracking-tight text-white">
+          <h1 className="text-[26px] font-bold tracking-tight text-white max-sm:text-[22px]">
             Notification Outbox & Delivery Tracking
           </h1>
           <p className="mt-0.5 text-[13px] text-ink-secondary">
@@ -108,7 +108,7 @@ export default function AdminNotificationsPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 max-sm:w-full max-sm:flex-wrap max-sm:gap-2">
           <Badge variant="success">Sent: {counts.sent}</Badge>
           <Badge variant="warning">Pending: {counts.pending}</Badge>
           <Badge variant="error">Failed: {counts.failed}</Badge>
@@ -118,14 +118,14 @@ export default function AdminNotificationsPage() {
               setStatusFilter(e.target.value);
               setPage(1);
             }}
-            className="w-40"
+            className="w-40 max-sm:w-full"
           >
             <option value="all">All Statuses</option>
             <option value="sent">Sent</option>
             <option value="pending">Pending</option>
             <option value="failed">Failed</option>
           </Select>
-          <Button variant="outline" onClick={loadData}>
+          <Button variant="outline" onClick={loadData} className="max-sm:w-full">
             <RefreshCw className="h-4 w-4" />
             Refresh
           </Button>

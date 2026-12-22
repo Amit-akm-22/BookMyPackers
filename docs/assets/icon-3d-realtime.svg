@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F2C4C"/>
+      <stop offset="100%" stop-color="#081326"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#BAE6FD"/>
+      <stop offset="45%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="10" stroke="#38BDF8" stroke-width="1.8">
+    <animate attributeName="r" values="10;24" dur="2.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.9;0" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="32" cy="32" r="10" stroke="#60A5FA" stroke-width="1.8">
+    <animate attributeName="r" values="10;24" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.9;0" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="32" cy="32" r="11" fill="url(#orb)"/>
+  <circle cx="28" cy="28" r="2.5" fill="#FFFFFF" opacity="0.75"/>
+</svg>

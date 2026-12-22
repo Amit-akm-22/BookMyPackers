@@ -219,13 +219,13 @@ export default function AdminLeadsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[26px] font-bold tracking-tight text-white">Lead Management</h1>
+          <h1 className="text-[26px] font-bold tracking-tight text-white max-sm:text-[22px]">Lead Management</h1>
           <p className="mt-0.5 text-[13px] text-ink-secondary">
             Track customer enquiries, inspect distribution timelines, retry pending allocations, or
             manually assign providers.
           </p>
         </div>
-        <Button onClick={() => setCreateOpen(true)}>
+        <Button onClick={() => setCreateOpen(true)} className="max-sm:w-full">
           <Plus className="h-4 w-4" />
           Create Lead
         </Button>
@@ -280,7 +280,7 @@ export default function AdminLeadsPage() {
               setPage(1);
             }}
           />
-          <div className="flex gap-1.5">
+          <div className="flex gap-1.5 max-sm:grid max-sm:grid-cols-2">
             <Input
               type="date"
               value={dateFrom}

@@ -235,7 +235,7 @@ export default function AdminDashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[26px] font-bold tracking-tight text-white">
+          <h1 className="text-[26px] font-bold tracking-tight text-white max-sm:text-[22px]">
             Operational Dashboard
           </h1>
           <p className="mt-0.5 text-[13px] text-ink-secondary">
@@ -249,24 +249,24 @@ export default function AdminDashboardPage() {
             e.preventDefault();
             setAppliedRange({ dateFrom, dateTo });
           }}
-          className="flex flex-wrap items-center gap-2"
+          className="flex flex-wrap items-center gap-2 max-sm:grid max-sm:w-full max-sm:grid-cols-2"
         >
           <Input
             type="date"
             value={dateFrom}
             onChange={(e) => setDateFrom(e.target.value)}
-            className="w-36"
+            className="w-36 max-sm:w-full"
             aria-label="Date from"
           />
-          <span className="text-[12px] text-ink-secondary">to</span>
+          <span className="text-[12px] text-ink-secondary max-sm:hidden">to</span>
           <Input
             type="date"
             value={dateTo}
             onChange={(e) => setDateTo(e.target.value)}
-            className="w-36"
+            className="w-36 max-sm:w-full"
             aria-label="Date to"
           />
-          <Button type="submit" size="sm" variant="secondary">
+          <Button type="submit" size="sm" variant="secondary" className="max-sm:w-full">
             Apply Range
           </Button>
           {appliedRange.dateFrom || appliedRange.dateTo ? (
@@ -283,7 +283,7 @@ export default function AdminDashboardPage() {
               Reset
             </Button>
           ) : null}
-          <Button type="button" size="sm" variant="outline" onClick={() => fetchAll(false)}>
+          <Button type="button" size="sm" variant="outline" onClick={() => fetchAll(false)} className="max-sm:w-full">
             <RefreshCw className="h-3.5 w-3.5" />
             Refresh
           </Button>
@@ -293,28 +293,28 @@ export default function AdminDashboardPage() {
       {error ? <ErrorState message={error} onRetry={() => fetchAll(false)} /> : null}
 
       {loading && !stats ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 max-sm:grid-cols-2 max-sm:gap-3">
           {Array.from({ length: 8 }).map((_, i) => (
             <Skeleton key={i} className="h-28" />
           ))}
         </div>
       ) : stats ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 max-sm:grid-cols-2 max-sm:gap-3">
           {kpiCards.map((card) => {
             const Icon = card.icon;
             return (
               <Card key={card.label}>
-                <CardContent className="p-4">
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <p className="text-[12px] font-medium text-ink-secondary">{card.label}</p>
-                      <p className="mt-1.5 text-[26px] font-bold tracking-tight text-white tabular-nums">
+                <CardContent className="p-4 max-sm:p-3.5">
+                  <div className="flex items-start justify-between max-sm:gap-2">
+                    <div className="max-sm:min-w-0">
+                      <p className="text-[12px] font-medium text-ink-secondary max-sm:truncate max-sm:text-[11px]">{card.label}</p>
+                      <p className="mt-1.5 text-[26px] font-bold tracking-tight text-white tabular-nums max-sm:mt-1 max-sm:text-[22px]">
                         {card.value}
                       </p>
-                      <p className="mt-1 text-[11px] text-ink-secondary">{card.sub}</p>
+                      <p className="mt-1 text-[11px] text-ink-secondary max-sm:truncate">{card.sub}</p>
                     </div>
                     <div
-                      className={`flex h-9 w-9 items-center justify-center rounded-lg ${card.tone}`}
+                      className={`flex h-9 w-9 items-center justify-center rounded-lg max-sm:h-8 max-sm:w-8 max-sm:shrink-0 ${card.tone}`}
                     >
                       <Icon className="h-4 w-4" />
                     </div>
@@ -396,7 +396,7 @@ export default function AdminDashboardPage() {
       {activity ? (
         <div className="grid gap-6 lg:grid-cols-12">
           <Card className="lg:col-span-7">
-            <CardHeader className="flex-row items-center justify-between">
+            <CardHeader className="flex-row items-center justify-between max-sm:flex-wrap max-sm:gap-2">
               <div>
                 <CardTitle>Recent Leads</CardTitle>
                 <CardDescription>Latest customer enquiries and assigned providers</CardDescription>
@@ -460,7 +460,7 @@ export default function AdminDashboardPage() {
 
           <div className="space-y-6 lg:col-span-5">
             <Card>
-              <CardHeader className="flex-row items-center justify-between">
+              <CardHeader className="flex-row items-center justify-between max-sm:flex-wrap max-sm:gap-2">
                 <div>
                   <CardTitle>Recent Allocation Activity</CardTitle>
                   <CardDescription>Latest lead-provider assignment events</CardDescription>
@@ -479,15 +479,15 @@ export default function AdminDashboardPage() {
                   </p>
                 ) : (
                   activity.recentAllocations.slice(0, 5).map((a) => (
-                    <div key={a._id} className="flex items-center justify-between px-5 py-2.5 text-[12px]">
-                      <div>
-                        <p className="font-medium text-white">
+                    <div key={a._id} className="flex items-center justify-between px-5 py-2.5 text-[12px] max-sm:gap-2 max-sm:px-4">
+                      <div className="max-sm:min-w-0">
+                        <p className="font-medium text-white max-sm:truncate">
                           <span className="font-mono text-slate-300">{a.leadId?.leadCode}</span> →{" "}
                           <span className="font-mono font-semibold text-blue-400">
                             {a.providerId?.providerCode}
                           </span>
                         </p>
-                        <p className="text-[11px] text-ink-secondary">
+                        <p className="text-[11px] text-ink-secondary max-sm:truncate">
                           {a.serviceId?.name} • {a.assignmentType} ({a.assignmentMode})
                         </p>
                       </div>
@@ -499,7 +499,7 @@ export default function AdminDashboardPage() {
             </Card>
 
             <Card>
-              <CardHeader className="flex-row items-center justify-between">
+              <CardHeader className="flex-row items-center justify-between max-sm:flex-wrap max-sm:gap-2">
                 <div>
                   <CardTitle>Recent Payment Activity</CardTitle>
                   <CardDescription>Subscription transactions & webhook settlements</CardDescription>
@@ -519,16 +519,16 @@ export default function AdminDashboardPage() {
                   </div>
                 ) : (
                   activity.recentPayments.slice(0, 5).map((p) => (
-                    <div key={p._id} className="flex items-center justify-between px-5 py-2.5 text-[12px]">
-                      <div>
-                        <p className="font-mono font-semibold text-white">
+                    <div key={p._id} className="flex items-center justify-between px-5 py-2.5 text-[12px] max-sm:gap-2 max-sm:px-4">
+                      <div className="max-sm:min-w-0">
+                        <p className="font-mono font-semibold text-white max-sm:truncate">
                           {p.paymentReference}
                         </p>
-                        <p className="text-[11px] text-ink-secondary">
+                        <p className="text-[11px] text-ink-secondary max-sm:truncate">
                           {p.providerId?.providerCode} • {formatDateTime(p.createdAt)}
                         </p>
                       </div>
-                      <div className="text-right">
+                      <div className="text-right max-sm:shrink-0">
                         <p className="font-semibold text-white tabular-nums">
                           {formatCurrency(p.amount, p.currency)}
                         </p>

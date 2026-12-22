@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="960" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060A14"/>
+      <stop offset="50%" stop-color="#0B1325"/>
+      <stop offset="100%" stop-color="#070D1A"/>
+    </linearGradient>
+    <radialGradient id="glowCenter" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#1D4ED8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#060A14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#162544" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0B1324" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="blue3DTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="cyanBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#60A5FA" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="cylSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="45%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#0F2557"/>
+    </linearGradient>
+    <linearGradient id="cylTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#93C5FD"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="145%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <style>
+      @keyframes floatSlow {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-6px); }
+      }
+      @keyframes floatAlt {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(5px); }
+      }
+      @keyframes pulseRing {
+        0%, 100% { opacity: 0.35; transform: scale(1); }
+        50% { opacity: 0.85; transform: scale(1.04); }
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -48; }
+      }
+      .float-1 { animation: floatSlow 4.2s ease-in-out infinite; }
+      .float-2 { animation: floatAlt 4.8s ease-in-out infinite; }
+      .float-3 { animation: floatSlow 5.2s ease-in-out infinite; }
+      .dash-flow { stroke-dasharray: 8 8; animation: flowDash 1.4s linear infinite; }
+      .ring-pulse { transform-origin: 480px 158px; animation: pulseRing 3.2s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <!-- Background + Subtle Tech Grid -->
+  <rect width="960" height="340" rx="20" fill="url(#bgGrad)"/>
+  <rect width="960" height="340" rx="20" fill="url(#glowCenter)"/>
+  <g stroke="#1E293B" stroke-width="0.7" opacity="0.45">
+    <path d="M0 70 H960 M0 140 H960 M0 210 H960 M0 280 H960"/>
+    <path d="M120 0 V340 M240 0 V340 M360 0 V340 M480 0 V340 M600 0 V340 M720 0 V340 M840 0 V340"/>
+  </g>
+  <rect x="0.75" y="0.75" width="958.5" height="338.5" rx="19.5" stroke="#1E3A5F" stroke-width="1.5"/>
+
+  <!-- Top Header Strip -->
+  <g font-family="Inter, Segoe UI, system-ui, sans-serif">
+    <rect x="34" y="22" width="236" height="26" rx="13" fill="#10203F" stroke="#2563EB" stroke-opacity="0.55"/>
+    <circle cx="50" cy="35" r="4" fill="#38BDF8">
+      <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="62" y="39" fill="#93C5FD" font-size="11" font-weight="600" letter-spacing="0.4">LIVE 3-PROVIDER ENGINE</text>
+    <text x="924" y="39" text-anchor="end" fill="#64748B" font-size="11" font-weight="500">MongoDB Atlas Replica Set • ACID Transactions</text>
+  </g>
+
+  <!-- Animated Curved Data Routes -->
+  <path id="pathIn" d="M250 158 C315 158, 335 158, 405 158" stroke="url(#cyanBeam)" stroke-width="2.5" class="dash-flow"/>
+  <path id="pathOut1" d="M555 142 C620 142, 635 86, 704 86" stroke="url(#cyanBeam)" stroke-width="2.2" class="dash-flow"/>
+  <path id="pathOut2" d="M555 158 C620 158, 635 158, 704 158" stroke="url(#cyanBeam)" stroke-width="2.2" class="dash-flow"/>
+  <path id="pathOut3" d="M555 174 C620 174, 635 230, 704 230" stroke="url(#cyanBeam)" stroke-width="2.2" class="dash-flow"/>
+
+  <!-- Moving Light Packets along Paths -->
+  <circle r="4.5" fill="#38BDF8" filter="url(#softGlow)">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M250 158 C315 158, 335 158, 405 158"/>
+  </circle>
+  <circle r="4" fill="#34D399" filter="url(#softGlow)">
+    <animateMotion dur="2.1s" repeatCount="indefinite" path="M555 142 C620 142, 635 86, 704 86"/>
+  </circle>
+  <circle r="4" fill="#60A5FA" filter="url(#softGlow)">
+    <animateMotion dur="1.9s" begin="0.3s" repeatCount="indefinite" path="M555 158 C620 158, 635 158, 704 158"/>
+  </circle>
+  <circle r="4" fill="#38BDF8" filter="url(#softGlow)">
+    <animateMotion dur="2.2s" begin="0.6s" repeatCount="indefinite" path="M555 174 C620 174, 635 230, 704 230"/>
+  </circle>
+
+  <!-- LEFT 3D CARD: Customer Enquiry -->
+  <g class="float-1" filter="url(#cardShadow)" font-family="Inter, Segoe UI, system-ui, sans-serif">
+    <rect x="44" y="96" width="206" height="124" rx="16" fill="url(#glassCard)" stroke="#2563EB" stroke-opacity="0.55" stroke-width="1.3"/>
+    <!-- 3D Isometric Document Cube Icon -->
+    <g transform="translate(64, 114)">
+      <path d="M18 2 L34 10 L18 18 L2 10 Z" fill="url(#blue3DTop)"/>
+      <path d="M2 10 L18 18 L18 34 L2 26 Z" fill="#1E40AF"/>
+      <path d="M34 10 L18 18 L18 34 L34 26 Z" fill="#2563EB"/>
+      <path d="M11 9 L25 9 M11 12 L21 12" stroke="#E0F2FE" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <text x="110" y="129" fill="#FFFFFF" font-size="14" font-weight="700">Customer Enquiry</text>
+    <text x="110" y="146" fill="#94A3B8" font-size="11">1 Request • No Login</text>
+    <rect x="62" y="164" width="170" height="22" rx="6" fill="#0B1325" stroke="#1E3A5F"/>
+    <text x="72" y="179" fill="#7DD3FC" font-size="10.5" font-weight="600">Dedup: mobile + serviceId</text>
+    <text x="62" y="206" fill="#34D399" font-size="10.5" font-weight="600">● Validated via Zod + Index</text>
+  </g>
+
+  <!-- CENTER 3D HUB: MongoDB ACID Engine -->
+  <g font-family="Inter, Segoe UI, system-ui, sans-serif">
+    <circle cx="480" cy="158" r="82" fill="none" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1.2" stroke-dasharray="5 5" class="ring-pulse"/>
+    <g class="float-2" filter="url(#cardShadow)">
+      <rect x="405" y="84" width="150" height="148" rx="20" fill="url(#glassCard)" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.5"/>
+      <!-- 3D Database Cylinder (3 Stacked Glossy Tiers) -->
+      <g transform="translate(454, 100)">
+        <!-- Bottom Tier -->
+        <path d="M4 34 V44 C4 49 15 53 26 53 C37 53 48 49 48 44 V34 Z" fill="url(#cylSide)"/>
+        <ellipse cx="26" cy="34" rx="22" ry="7.5" fill="#1D4ED8"/>
+        <!-- Middle Tier -->
+        <path d="M4 21 V31 C4 36 15 40 26 40 C37 40 48 36 48 31 V21 Z" fill="url(#cylSide)"/>
+        <ellipse cx="26" cy="21" rx="22" ry="7.5" fill="#3B82F6"/>
+        <!-- Top Glossy Tier -->
+        <path d="M4 9 V18 C4 23 15 27 26 27 C37 27 48 23 48 18 V9 Z" fill="url(#cylSide)"/>
+        <ellipse cx="26" cy="9" rx="22" ry="7.5" fill="url(#cylTop)"/>
+      </g>
+      <text x="480" y="176" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">ACID Engine</text>
+      <text x="480" y="193" text-anchor="middle" fill="#93C5FD" font-size="10.5" font-weight="600">Snapshot Transaction</text>
+      <rect x="422" y="203" width="116" height="19" rx="6" fill="#0A192F" stroke="#2563EB" stroke-opacity="0.55"/>
+      <text x="480" y="216" text-anchor="middle" fill="#7DD3FC" font-size="10" font-weight="600">Round-Robin + Quota</text>
+    </g>
+  </g>
+
+  <!-- RIGHT 3D CARDS: Exactly 3 Verified Providers -->
+  <g font-family="Inter, Segoe UI, system-ui, sans-serif" filter="url(#cardShadow)">
+    <!-- Provider 1 (Mandatory) -->
+    <g class="float-1">
+      <rect x="704" y="58" width="212" height="54" rx="12" fill="url(#glassCard)" stroke="#34D399" stroke-opacity="0.6" stroke-width="1.2"/>
+      <rect x="716" y="71" width="32" height="28" rx="8" fill="url(#blue3DTop)"/>
+      <text x="732" y="89" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">P1</text>
+      <text x="758" y="81" fill="#FFFFFF" font-size="12.5" font-weight="700">Mandatory Partner</text>
+      <text x="758" y="98" fill="#6EE7B7" font-size="10.5" font-weight="600">Quota +1 Atomic • Outbox Sent</text>
+    </g>
+
+    <!-- Provider 2 (Rotating) -->
+    <g class="float-3">
+      <rect x="704" y="130" width="212" height="54" rx="12" fill="url(#glassCard)" stroke="#3B82F6" stroke-opacity="0.65" stroke-width="1.2"/>
+      <rect x="716" y="143" width="32" height="28" rx="8" fill="url(#blue3DTop)"/>
+      <text x="732" y="161" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">P2</text>
+      <text x="758" y="153" fill="#FFFFFF" font-size="12.5" font-weight="700">Rotating Specialist #1</text>
+      <text x="758" y="170" fill="#93C5FD" font-size="10.5" font-weight="600">Cursor Match • Cap &lt;= 10/mo</text>
+    </g>
+
+    <!-- Provider 3 (Rotating) -->
+    <g class="float-2">
+      <rect x="704" y="202" width="212" height="54" rx="12" fill="url(#glassCard)" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.2"/>
+      <rect x="716" y="215" width="32" height="28" rx="8" fill="url(#blue3DTop)"/>
+      <text x="732" y="233" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">P3</text>
+      <text x="758" y="225" fill="#FFFFFF" font-size="12.5" font-weight="700">Rotating Specialist #2</text>
+      <text x="758" y="242" fill="#7DD3FC" font-size="10.5" font-weight="600">Fair Turn • Zero Partial Writes</text>
+    </g>
+  </g>
+
+  <!-- Bottom Feature Bar -->
+  <g font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">
+    <rect x="44" y="286" width="872" height="34" rx="10" fill="#0B1325" stroke="#1E293B"/>
+    <text x="150" y="307" text-anchor="middle" fill="#E2E8F0">Exact 3-Provider Match</text>
+    <circle cx="268" cy="303" r="2.5" fill="#3B82F6"/>
+    <text x="380" y="307" text-anchor="middle" fill="#E2E8F0">ACID Replica-Set Rollback</text>
+    <circle cx="495" cy="303" r="2.5" fill="#38BDF8"/>
+    <text x="605" y="307" text-anchor="middle" fill="#E2E8F0">HMAC-SHA256 Webhooks</text>
+    <circle cx="718" cy="303" r="2.5" fill="#34D399"/>
+    <text x="815" y="307" text-anchor="middle" fill="#E2E8F0">Vercel + Atlas Ready</text>
+  </g>
+</svg>

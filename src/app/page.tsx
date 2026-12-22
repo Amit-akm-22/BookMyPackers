@@ -28,32 +28,32 @@ export default async function HomePage() {
       {/* Full-Viewport Above-the-Fold Hero Section */}
       <section
         id="hero"
-        className="relative flex min-h-[calc(100vh-5rem)] scroll-mt-20 items-center overflow-hidden border-b border-surface-border bg-surface-card"
+        className="relative flex min-h-[calc(100vh-5rem)] scroll-mt-20 items-center overflow-hidden border-b border-surface-border bg-surface-card max-sm:min-h-[calc(100vh-4rem)] max-sm:scroll-mt-16"
       >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(59,130,246,0.16),_transparent_52%),radial-gradient(circle_at_bottom_left,_rgba(30,64,175,0.18),_transparent_48%)]"
         />
-        <div className="relative mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
+        <div className="relative mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:py-16 max-sm:py-8">
+          <div className="grid items-center gap-10 lg:grid-cols-12 max-sm:gap-8">
             <div className="lg:col-span-7">
-              <div className="water-glitter inline-flex items-center gap-2 rounded-full border border-brand-soft bg-brand-light px-3.5 py-1 text-[12px] font-medium text-blue-300">
-                <Zap className="h-3.5 w-3.5 text-blue-400" />
+              <div className="water-glitter inline-flex items-center gap-2 rounded-full border border-brand-soft bg-brand-light px-3.5 py-1 text-[12px] font-medium text-blue-300 max-sm:px-3 max-sm:text-[11px]">
+                <Zap className="h-3.5 w-3.5 text-blue-400 max-sm:shrink-0" />
                 Automated 3-Provider Distribution Engine
               </div>
-              <h1 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-[42px] sm:leading-[1.15]">
+              <h1 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-[42px] sm:leading-[1.15] max-sm:mt-4 max-sm:text-[26px] max-sm:leading-[1.2]">
                 Connect your service request with three verified providers automatically.
               </h1>
-              <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
+              <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-ink-secondary max-sm:mt-4 max-sm:text-[14px]">
                 Prowider captures customer enquiries and executes real-time, rule-governed matching
                 across active, capacity-verified service specialists using deterministic round-robin
                 fairness and database-level concurrency protection.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-8 flex flex-wrap items-center gap-3.5 max-sm:mt-6">
                 <Link
                   href="/request-service"
-                  className="water-glitter-btn inline-flex h-11 items-center gap-2 rounded-lg bg-brand-primary px-5 text-[14px] font-medium text-white shadow-sm hover:bg-brand-primary-hover"
+                  className="water-glitter-btn inline-flex h-11 items-center gap-2 rounded-lg bg-brand-primary px-5 text-[14px] font-medium text-white shadow-sm hover:bg-brand-primary-hover max-sm:w-full max-sm:justify-center"
                 >
                   Request a Service
                   <ArrowRight className="h-4 w-4" />
@@ -62,7 +62,7 @@ export default async function HomePage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="water-glitter rounded-2xl border border-surface-border bg-surface-bg/90 p-6 shadow-elevated backdrop-blur-sm">
+              <div className="water-glitter rounded-2xl border border-surface-border bg-surface-bg/90 p-6 shadow-elevated backdrop-blur-sm max-sm:p-4">
                 <h2 className="text-[16px] font-semibold text-white">
                   Platform Allocation Guarantees
                 </h2>
@@ -110,8 +110,8 @@ export default async function HomePage() {
       </section>
 
       {/* Scrolled Section 1: Visual Distribution Architecture */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="water-glitter grid items-center gap-10 rounded-2xl border border-surface-border bg-surface-card p-6 shadow-card sm:p-10 lg:grid-cols-12">
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 max-sm:py-10">
+        <div className="water-glitter grid items-center gap-10 rounded-2xl border border-surface-border bg-surface-card p-6 shadow-card sm:p-10 lg:grid-cols-12 max-sm:gap-6 max-sm:p-5">
           <div className="lg:col-span-7">
             <div className="overflow-hidden rounded-xl border border-blue-500/30 bg-slate-950 shadow-[0_0_40px_-12px_rgba(59,130,246,0.35)]">
               <Image
@@ -129,7 +129,7 @@ export default async function HomePage() {
               <ShieldCheck className="h-3.5 w-3.5 text-blue-400" />
               Intelligent Routing Engine
             </span>
-            <h2 className="text-[24px] font-bold tracking-tight text-white">
+            <h2 className="text-[24px] font-bold tracking-tight text-white max-sm:text-[20px]">
               Built for Fair, Auditable Lead Allocation
             </h2>
             <p className="text-[14px] leading-relaxed text-ink-secondary">
@@ -156,13 +156,13 @@ export default async function HomePage() {
       </section>
 
       {/* Scrolled Section 2: Active Services Directory */}
-      <section id="services" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-16 pt-2 sm:px-6">
+      <section id="services" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-16 pt-2 sm:px-6 max-sm:scroll-mt-16 max-sm:pb-12">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[12px] font-semibold uppercase tracking-wider text-blue-400">
               Live Service Catalog
             </p>
-            <h2 className="mt-1 text-[24px] font-bold tracking-tight text-white">
+            <h2 className="mt-1 text-[24px] font-bold tracking-tight text-white max-sm:text-[20px]">
               Available Services
             </h2>
             <p className="mt-1 text-[14px] text-ink-secondary">
@@ -226,13 +226,13 @@ export default async function HomePage() {
       </section>
 
       {/* Scrolled Section 3: How It Works */}
-      <section id="how-it-works" className="scroll-mt-20 border-t border-surface-border bg-surface-card">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <section id="how-it-works" className="scroll-mt-20 border-t border-surface-border bg-surface-card max-sm:scroll-mt-16">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 max-sm:py-12">
           <div className="max-w-xl">
             <p className="text-[12px] font-semibold uppercase tracking-wider text-blue-400">
               Distribution Workflow
             </p>
-            <h2 className="mt-1 text-[24px] font-bold tracking-tight text-white">
+            <h2 className="mt-1 text-[24px] font-bold tracking-tight text-white max-sm:text-[20px]">
               How Prowider processes every enquiry
             </h2>
           </div>

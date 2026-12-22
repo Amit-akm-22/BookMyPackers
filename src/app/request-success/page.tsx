@@ -58,9 +58,9 @@ function RequestSuccessContent() {
   }, [ref]);
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
+    <main className="mx-auto max-w-2xl px-4 py-12 sm:px-6 max-sm:py-6">
       <Card>
-        <CardContent className="p-8 text-center">
+        <CardContent className="p-8 text-center max-sm:p-5">
           {loading ? (
             <div className="space-y-4 py-8">
               <div className="mx-auto h-12 w-12 animate-pulse rounded-full bg-brand-light" />
@@ -196,17 +196,17 @@ function RequestSuccessContent() {
                 </div>
               ) : null}
 
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3 max-sm:flex-col max-sm:items-stretch">
                 <Link
                   href="/request-service#your-requests"
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand-primary px-4 text-[13px] font-medium text-white hover:bg-brand-primary-hover"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand-primary px-4 text-[13px] font-medium text-white hover:bg-brand-primary-hover max-sm:w-full max-sm:justify-center"
                 >
                   <PlusCircle className="h-4 w-4" />
                   Submit Another / View Your Requests
                 </Link>
                 <Link
                   href="/"
-                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-surface-border bg-surface-bg px-4 text-[13px] font-medium text-ink-main hover:bg-surface-elevated"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-surface-border bg-surface-bg px-4 text-[13px] font-medium text-ink-main hover:bg-surface-elevated max-sm:w-full max-sm:justify-center"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   Back to Home

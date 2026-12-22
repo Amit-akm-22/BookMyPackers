@@ -142,7 +142,7 @@ export default function AdminProviderDetailPage() {
               <span className="rounded-md bg-brand-primary px-2 py-0.5 font-mono text-[13px] font-bold text-white">
                 {provider.providerCode}
               </span>
-              <h1 className="text-[24px] font-bold text-white">{provider.name}</h1>
+              <h1 className="text-[24px] font-bold text-white max-sm:text-[20px]">{provider.name}</h1>
               <Badge variant={provider.isActive ? "success" : "neutral"}>
                 {provider.isActive ? "Active" : "Inactive"}
               </Badge>
@@ -174,8 +174,8 @@ export default function AdminProviderDetailPage() {
               <span>{provider.businessName}</span>
             </div>
             <div className="flex items-center gap-2 text-ink-main">
-              <Mail className="h-4 w-4 text-blue-400" />
-              <span>{provider.email}</span>
+              <Mail className="h-4 w-4 text-blue-400 max-sm:shrink-0" />
+              <span className="max-sm:break-all">{provider.email}</span>
             </div>
             <div className="flex items-center gap-2 text-ink-main">
               <Phone className="h-4 w-4 text-blue-400" />
@@ -209,7 +209,7 @@ export default function AdminProviderDetailPage() {
           </CardHeader>
           <CardContent className="space-y-5">
             <QuotaBar used={provider.leadsReceivedThisMonth} total={provider.monthlyLeadQuota} />
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-3 gap-4 max-sm:grid-cols-1 max-sm:gap-3">
               <div className="rounded-lg border border-surface-border bg-surface-bg p-3.5">
                 <p className="text-[12px] text-ink-secondary">Monthly Quota</p>
                 <p className="mt-1 text-[22px] font-bold text-white tabular-nums">

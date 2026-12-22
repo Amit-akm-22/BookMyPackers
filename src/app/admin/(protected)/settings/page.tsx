@@ -194,7 +194,7 @@ export default function AdminSettingsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-[26px] font-bold tracking-tight text-white">
+          <h1 className="text-[26px] font-bold tracking-tight text-white max-sm:text-[22px]">
             Platform Configuration
           </h1>
           <p className="mt-0.5 text-[13px] text-ink-secondary">
@@ -203,11 +203,11 @@ export default function AdminSettingsPage() {
           </p>
         </div>
 
-        <div className="flex rounded-lg border border-surface-border bg-surface-card p-1">
+        <div className="flex rounded-lg border border-surface-border bg-surface-card p-1 max-sm:w-full">
           <button
             type="button"
             onClick={() => router.push("/admin/settings?tab=allocation")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-medium transition ${
+            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-medium transition max-sm:flex-1 max-sm:justify-center max-sm:text-[12px] ${
               activeTab === "allocation"
                 ? "bg-brand-light text-blue-300"
                 : "text-ink-secondary hover:text-white"
@@ -219,7 +219,7 @@ export default function AdminSettingsPage() {
           <button
             type="button"
             onClick={() => router.push("/admin/settings?tab=general")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-medium transition ${
+            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-medium transition max-sm:flex-1 max-sm:justify-center max-sm:text-[12px] ${
               activeTab === "general"
                 ? "bg-brand-light text-blue-300"
                 : "text-ink-secondary hover:text-white"
@@ -267,7 +267,7 @@ export default function AdminSettingsPage() {
                 </div>
               </div>
 
-              <div className="w-56">
+              <div className="w-56 max-sm:w-full">
                 <Label htmlFor="gen-quota">Default Monthly Quota</Label>
                 <Input
                   id="gen-quota"
@@ -441,7 +441,7 @@ export default function AdminSettingsPage() {
                           )
                         );
                       }}
-                      className="w-44"
+                      className="w-44 max-sm:w-full"
                     >
                       <option value="service_1">Strategy: Service 1</option>
                       <option value="service_2">Strategy: Service 2</option>

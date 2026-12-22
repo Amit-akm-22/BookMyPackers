@@ -236,6 +236,7 @@ export function PublicEnquiryForm() {
               size="lg"
               loading={submitting}
               disabled={loadingServices || services.length === 0}
+              className="max-sm:w-full"
             >
               <Send className="h-4 w-4" />
               Submit Service Enquiry

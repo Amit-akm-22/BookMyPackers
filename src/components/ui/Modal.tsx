@@ -32,7 +32,7 @@ export function Modal({
   return (
     <AnimatePresence>
       {open ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 max-sm:p-3">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -52,8 +52,8 @@ export function Modal({
               maxWidthClass
             )}
           >
-            <div className="flex items-start justify-between border-b border-surface-border px-5 py-4">
-              <div>
+            <div className="flex items-start justify-between border-b border-surface-border px-5 py-4 max-sm:gap-3 max-sm:px-4 max-sm:py-3.5">
+              <div className="max-sm:min-w-0">
                 <h2 className="text-[16px] font-semibold text-white">{title}</h2>
                 {description ? (
                   <p className="mt-0.5 text-[12px] text-ink-secondary">{description}</p>
@@ -62,13 +62,13 @@ export function Modal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg p-1 text-ink-secondary transition hover:bg-surface-elevated hover:text-white"
+                className="rounded-lg p-1 text-ink-secondary transition hover:bg-surface-elevated hover:text-white max-sm:shrink-0"
                 aria-label="Close modal"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="p-5">{children}</div>
+            <div className="p-5 max-sm:p-4">{children}</div>
           </motion.div>
         </div>
       ) : null}

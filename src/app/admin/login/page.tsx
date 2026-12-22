@@ -57,7 +57,7 @@ function AdminLoginForm() {
             className="h-14 w-auto object-contain [filter:drop-shadow(0_0_12px_rgba(56,189,248,0.4))]"
             priority
           />
-          <h1 className="mt-4 text-[24px] font-bold tracking-tight text-white">
+          <h1 className="mt-4 text-[24px] font-bold tracking-tight text-white max-sm:text-[22px]">
             Prowider Admin Console
           </h1>
           <p className="mt-1 text-[13px] text-ink-secondary">
@@ -66,7 +66,7 @@ function AdminLoginForm() {
         </div>
 
         <Card>
-          <CardContent className="p-6">
+          <CardContent className="p-6 max-sm:p-5">
             {error ? (
               <div className="mb-4 flex items-start gap-2.5 rounded-lg border border-red-500/35 bg-red-500/10 px-3 py-2.5 text-[13px] text-red-200">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />

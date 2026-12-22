@@ -20,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-surface-bg font-sans text-ink-main antialiased">
+      <body className="min-h-screen bg-surface-bg font-sans text-ink-main antialiased max-md:overflow-x-clip">
         <ScrollToTopManager />
         <ToastProvider>{children}</ToastProvider>
       </body>
