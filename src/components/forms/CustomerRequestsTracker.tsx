@@ -83,7 +83,7 @@ export function CustomerRequestsTracker() {
   }
 
   return (
-    <Card id="your-requests">
+    <Card id="your-requests" className="scroll-mt-24">
       <CardHeader className="flex-row flex-wrap items-center justify-between gap-3">
         <div>
           <CardTitle>Submitted Requests ({requests.length})</CardTitle>

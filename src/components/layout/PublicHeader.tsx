@@ -56,17 +56,28 @@ export function PublicHeader() {
         : "home";
 
   const navItems: Array<{ key: ActiveNavKey; label: string; href: string }> = [
-    { key: "home", label: "Home", href: "/#hero" },
+    { key: "home", label: "Home", href: "/" },
     { key: "services", label: "Services", href: "/#services" },
     { key: "how-it-works", label: "How It Works", href: "/#how-it-works" },
     { key: "enquiry", label: "Submit Enquiry", href: "/request-service" },
   ];
 
+  function handleHomeClick(e: React.MouseEvent<HTMLAnchorElement>) {
+    if (pathname === "/") {
+      e.preventDefault();
+      if (window.location.hash) {
+        window.history.replaceState(null, "", "/");
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    }
+  }
+
   return (
     <header className="sticky top-0 z-30 border-b border-surface-border bg-surface-card/90 backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link
-          href="/#hero"
+          href="/"
+          onClick={handleHomeClick}
           className="flex items-center gap-3 rounded-xl px-2.5 py-1.5 transition hover:opacity-95"
         >
           <Image
@@ -94,6 +105,7 @@ export function PublicHeader() {
               <Link
                 key={item.key}
                 href={item.href}
+                onClick={item.key === "home" ? handleHomeClick : undefined}
                 className={cn(
                   "rounded-lg border px-3.5 py-2 transition",
                   isActive

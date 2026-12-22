@@ -28,7 +28,7 @@ export default async function HomePage() {
       {/* Full-Viewport Above-the-Fold Hero Section */}
       <section
         id="hero"
-        className="relative flex min-h-[calc(100vh-5rem)] items-center overflow-hidden border-b border-surface-border bg-surface-card"
+        className="relative flex min-h-[calc(100vh-5rem)] scroll-mt-20 items-center overflow-hidden border-b border-surface-border bg-surface-card"
       >
         <div
           aria-hidden="true"
@@ -156,7 +156,7 @@ export default async function HomePage() {
       </section>
 
       {/* Scrolled Section 2: Active Services Directory */}
-      <section id="services" className="mx-auto max-w-6xl px-4 pb-16 pt-2 sm:px-6">
+      <section id="services" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-16 pt-2 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[12px] font-semibold uppercase tracking-wider text-blue-400">
@@ -226,7 +226,7 @@ export default async function HomePage() {
       </section>
 
       {/* Scrolled Section 3: How It Works */}
-      <section id="how-it-works" className="border-t border-surface-border bg-surface-card">
+      <section id="how-it-works" className="scroll-mt-20 border-t border-surface-border bg-surface-card">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="max-w-xl">
             <p className="text-[12px] font-semibold uppercase tracking-wider text-blue-400">

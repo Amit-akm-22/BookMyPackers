@@ -271,6 +271,11 @@ export function AdminShell({
         new CustomEvent("prowider:realtime", { detail: { eventName, payload } })
       );
     },
+    onPollTick: () => {
+      refreshQuickNotifications();
+      window.dispatchEvent(new CustomEvent("prowider:poll"));
+    },
+    pollIntervalMs: 15000,
   });
 
   async function handleLogout() {
@@ -452,24 +457,32 @@ export function AdminShell({
           <div className="flex items-center gap-3">
             <div
               className="hidden items-center gap-1.5 rounded-full border border-surface-border bg-surface-bg px-2.5 py-1 text-[11px] font-medium sm:flex"
-              title="Real-time Socket.IO connection status"
+              title={
+                socketStatus === "polling"
+                  ? "Serverless auto-refresh active (15s)"
+                  : "Real-time Socket.IO connection status"
+              }
             >
               <span
                 className={cn(
                   "h-2 w-2 rounded-full",
                   socketStatus === "connected"
                     ? "bg-emerald-400"
-                    : socketStatus === "connecting"
-                      ? "bg-amber-400 animate-pulse"
-                      : "bg-slate-500"
+                    : socketStatus === "polling"
+                      ? "bg-blue-400"
+                      : socketStatus === "connecting"
+                        ? "bg-amber-400 animate-pulse"
+                        : "bg-slate-500"
                 )}
               />
               <span className="text-ink-secondary">
                 {socketStatus === "connected"
                   ? "Live Sync"
-                  : socketStatus === "connecting"
-                    ? "Connecting"
-                    : "Standby"}
+                  : socketStatus === "polling"
+                    ? "Auto Sync"
+                    : socketStatus === "connecting"
+                      ? "Connecting"
+                      : "Standby"}
               </span>
             </div>
 

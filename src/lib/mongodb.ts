@@ -1,3 +1,4 @@
+import dns from "node:dns";
 import mongoose, { type ClientSession, type Mongoose } from "mongoose";
 import { ensureLocalReplicaSetRunning } from "./local-rs-bootstrap";
 
@@ -47,6 +48,21 @@ function getMongoUri(): string {
   return uri;
 }
 
+function ensureSrvDnsOnLoopbackHost(uri: string): void {
+  if (process.env.VERCEL || !uri.startsWith("mongodb+srv://")) return;
+  try {
+    const servers = dns.getServers();
+    if (
+      servers.length > 0 &&
+      servers.every((s) => s === "127.0.0.1" || s === "::1")
+    ) {
+      dns.setServers(["8.8.8.8", "1.1.1.1"]);
+    }
+  } catch {
+    // ignore DNS fallback errors
+  }
+}
+
 export async function connectToDatabase(): Promise<Mongoose> {
   if (cached.conn && mongoose.connection.readyState === 1) {
     return cached.conn;
@@ -54,21 +70,27 @@ export async function connectToDatabase(): Promise<Mongoose> {
 
   if (!cached.promise) {
     const uri = getMongoUri();
+    ensureSrvDnsOnLoopbackHost(uri);
     cached.promise = (async () => {
       await ensureLocalReplicaSetRunning();
+      const isServerless = Boolean(process.env.VERCEL);
       const conn = await mongoose.connect(uri, {
         bufferCommands: false,
-        maxPoolSize: 25,
-        minPoolSize: 2,
+        maxPoolSize: isServerless ? 10 : 25,
+        minPoolSize: isServerless ? 0 : 2,
+        maxIdleTimeMS: isServerless ? 30000 : undefined,
         serverSelectionTimeoutMS: 8000,
         socketTimeoutMS: 45000,
       });
       cached.txSupported = null;
       cached.topologySummary = null;
 
+      const shouldAutoSeed =
+        (process.env.NODE_ENV !== "production" && process.env.NODE_ENV !== "test") ||
+        process.env.AUTO_SEED_ON_EMPTY === "true";
+
       if (
-        process.env.NODE_ENV !== "production" &&
-        process.env.NODE_ENV !== "test" &&
+        shouldAutoSeed &&
         process.env.ADMIN_SEED_EMAIL &&
         process.env.ADMIN_SEED_PASSWORD
       ) {
@@ -78,10 +100,10 @@ export async function connectToDatabase(): Promise<Mongoose> {
           if (count === 0) {
             const { seedDatabase } = await import("@/services/seed.service");
             await seedDatabase();
-            console.log("[prowider:dev] Auto-seeded initial admin, services, and providers.");
+            console.log("[prowider] Auto-seeded initial admin, services, and providers.");
           }
         } catch (err) {
-          console.warn("[prowider:dev] Auto-seed check skipped:", err);
+          console.warn("[prowider] Auto-seed check skipped:", err);
         }
       }
 

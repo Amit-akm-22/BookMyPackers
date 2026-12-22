@@ -95,6 +95,7 @@ export async function getDashboardStats(range?: DateRangeFilter) {
       replicaSetName: topology.setName,
       socketServerOnline: Boolean(io),
       connectedSocketClients,
+      runtimeMode: (process.env.VERCEL ? "vercel" : "node") as "vercel" | "node",
       pendingQueueCount: pendingAllocations,
       failedNotificationCount: failedNotifications,
     },

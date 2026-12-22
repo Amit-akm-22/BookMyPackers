@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ToastProvider } from "@/components/ui/ToastProvider";
+import { ScrollToTopManager } from "@/components/layout/ScrollToTopManager";
 
 export const metadata: Metadata = {
   title: "Prowider | Enterprise Lead Management & Automatic Distribution Platform",
@@ -20,6 +21,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="min-h-screen bg-surface-bg font-sans text-ink-main antialiased">
+        <ScrollToTopManager />
         <ToastProvider>{children}</ToastProvider>
       </body>
     </html>

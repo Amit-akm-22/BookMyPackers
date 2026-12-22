@@ -264,13 +264,24 @@ Interactive testing is also available in the UI at `/admin/test-tools`.
 
 ## Deployment
 
-### Unified Node.js Deployment (Render / Railway / Fly.io — Recommended for Full WebSockets)
+### Vercel Serverless + MongoDB Atlas (Recommended Quick Cloud Deploy)
+1. Provision a **MongoDB Atlas** cluster (M0+ replica set for ACID transactions) and obtain `MONGODB_URI`.
+2. Import the repository into **Vercel** (Next.js App Router auto-detected, `npm run build`).
+3. Configure Environment Variables in Vercel:
+   - `MONGODB_URI` (MongoDB Atlas connection string)
+   - `JWT_SECRET` (strong 32+ char secret)
+   - `PAYMENT_WEBHOOK_SECRET` (strong 32+ char secret)
+   - `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD`, `ADMIN_SEED_NAME`
+   - `AUTO_SEED_ON_EMPTY=true` (seeds an empty database automatically on first request, or run `npm run seed` once locally against Atlas)
+   - `NEXT_PUBLIC_APP_URL` and `CORS_ALLOWED_ORIGINS` (`https://your-project.vercel.app`)
+   - `ALLOW_STANDALONE_FALLBACK=false`
+   - `ENABLE_TEST_TOOLS=true` (if keeping `/admin/test-tools` active in production)
+4. On Vercel builds without `NEXT_PUBLIC_SOCKET_URL`, Socket.IO client attempts are automatically disabled (zero `/socket.io` 404 console errors) and the Admin Dashboard runs in **Serverless Auto-Sync (15s)** polling mode.
+5. Verify deployment health at `GET /api/health`.
+
+### Unified Node.js Deployment (Render / Railway / Fly.io — Full WebSockets)
 1. Provision a **MongoDB Atlas** cluster and obtain `MONGODB_URI`.
 2. Deploy this repository as a Node.js web service with:
    - Build command: `npm install && npm run build`
    - Start command: `npm start` (runs `server.ts` hosting Next.js + APIs + Socket.IO on `PORT`)
-3. Set all environment variables from `.env.example` and run `npm run seed` once.
-
-### Split Deployment (Vercel Frontend/API + Render Socket.IO + MongoDB Atlas)
-- Deploy Next.js to **Vercel** (`vercel --prod`) with all environment variables set.
-- Point `NEXT_PUBLIC_SOCKET_URL` to a Render Socket.IO relay sharing the same `JWT_SECRET` and `CORS_ALLOWED_ORIGINS`.
+3. Set all environment variables from `.env.example` and run `npm run seed` once (or set `AUTO_SEED_ON_EMPTY=true`).

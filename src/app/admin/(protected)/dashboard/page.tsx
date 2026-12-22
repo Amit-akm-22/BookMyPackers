@@ -51,6 +51,7 @@ interface DashboardStatsResponse {
     replicaSetName: string | null;
     socketServerOnline: boolean;
     connectedSocketClients: number;
+    runtimeMode?: "vercel" | "node";
     pendingQueueCount: number;
     failedNotificationCount: number;
   };
@@ -159,7 +160,11 @@ export default function AdminDashboardPage() {
       fetchAll(true);
     };
     window.addEventListener("prowider:realtime", onRealtime);
-    return () => window.removeEventListener("prowider:realtime", onRealtime);
+    window.addEventListener("prowider:poll", onRealtime);
+    return () => {
+      window.removeEventListener("prowider:realtime", onRealtime);
+      window.removeEventListener("prowider:poll", onRealtime);
+    };
   }, [fetchAll]);
 
   const kpiCards = stats
@@ -335,11 +340,21 @@ export default function AdminDashboardPage() {
             </div>
             <div className="flex items-center gap-2 font-medium text-white">
               <Radio className="h-4 w-4 text-blue-400" />
-              <span>Real-Time Socket.IO:</span>
-              <Badge variant={stats.health.socketServerOnline ? "success" : "neutral"}>
+              <span>Real-Time Sync:</span>
+              <Badge
+                variant={
+                  stats.health.socketServerOnline
+                    ? "success"
+                    : stats.health.runtimeMode === "vercel"
+                      ? "info"
+                      : "neutral"
+                }
+              >
                 {stats.health.socketServerOnline
-                  ? `Online (${stats.health.connectedSocketClients} connected)`
-                  : "API Mode"}
+                  ? `Live WebSockets (${stats.health.connectedSocketClients} connected)`
+                  : stats.health.runtimeMode === "vercel"
+                    ? "Serverless Auto-Sync (15s)"
+                    : "API Mode"}
               </Badge>
             </div>
             <div className="flex items-center gap-2 font-medium text-white">
