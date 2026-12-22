@@ -1,287 +1,134 @@
-# Prowider — Enterprise Lead Generation, Management & Automatic Distribution Platform
+<div align="center">
 
-Prowider is a full-stack enterprise SaaS platform built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Socket.IO**, and **MongoDB (Mongoose ODM)** that captures customer service enquiries and automatically distributes every valid lead to **exactly three verified service providers** using deterministic round-robin fairness, ACID multi-document transactions, and atomic monthly quota enforcement.
+<img src="./public/images/prowider-emblem.png" alt="Prowider 3D Emblem" width="110" />
 
----
+# Prowider
 
-## Table of Contents
+**Enterprise Lead Generation, ACID Allocation & Real-Time Distribution Platform**
 
-1. [Technology Stack](#technology-stack)
-2. [Key Features](#key-features)
-3. [System Architecture](#system-architecture)
-4. [MongoDB Setup & Replica Set Requirement](#mongodb-setup--replica-set-requirement)
-5. [Environment Variables](#environment-variables)
-6. [Installation & Local Development](#installation--local-development)
-7. [Seeding Initial Data](#seeding-initial-data)
-8. [Lead Distribution Algorithm](#lead-distribution-algorithm)
-9. [Concurrency & Transaction Safety](#concurrency-handling--transaction-safety)
-10. [Payment Webhook Security](#payment-webhook-security)
-11. [Database Schema](#database-schema)
-12. [REST API Reference](#rest-api-reference)
-13. [Testing](#testing)
-14. [Deployment (Vercel + Render + MongoDB Atlas)](#deployment)
+[![Next.js 15](https://img.shields.io/badge/Next.js_15-App_Router-0F172A?style=for-the-badge&logo=nextdotjs&logoColor=38BDF8)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-0F172A?style=for-the-badge&logo=typescript&logoColor=3B82F6)](https://www.typescriptlang.org/)
+[![MongoDB Atlas](https://img.shields.io/badge/MongoDB_Atlas-ACID_Tx-0F172A?style=for-the-badge&logo=mongodb&logoColor=22C55E)](https://www.mongodb.com/atlas)
+[![Socket.IO](https://img.shields.io/badge/Socket.IO-Live_%2B_AutoSync-0F172A?style=for-the-badge&logo=socketdotio&logoColor=FFFFFF)](https://socket.io/)
+[![Vercel](https://img.shields.io/badge/Vercel-Serverless_Ready-0F172A?style=for-the-badge&logo=vercel&logoColor=FFFFFF)](https://vercel.com/)
+
+<br />
+
+<img src="./docs/assets/prowider-hero-3d.svg" alt="Prowider 3D Animated Lead Distribution Architecture" width="100%" />
+
+</div>
 
 ---
 
-## Technology Stack
+## Core Architecture Pillars
 
-- **Frontend:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, Framer Motion, Lucide React
-- **Backend:** Next.js Route Handlers + Custom Node.js HTTP & Socket.IO Server (`server.ts`), Zod Validation, `jose` JWT + `bcryptjs`
-- **Database:** MongoDB Atlas / MongoDB 8.x Replica Set via Mongoose ODM (single source of truth; no SQL/JSON/in-memory stores)
-- **Real-Time:** Authenticated Socket.IO WebSockets (`lead:created`, `lead:allocated`, `lead:pending`, `provider:quota-updated`, `notification:sent`, `notification:failed`, `payment:successful`, `payment:failed`)
-- **Testing:** Vitest integration & concurrency suites against a real MongoDB replica set
-
----
-
-## Key Features
-
-### Public Customer Application
-- **Landing Showcase (`/`):** Dynamically displays active services from MongoDB without hardcoded business lists.
-- **Customer Enquiry Form (`/request-service`):** Registration-free enquiry submission with live active service dropdown, mobile validation, and database-enforced duplicate checking (blocks same mobile + same service; permits same mobile across different services).
-- **Enquiry Receipt (`/request-success`):** Displays reference ID, service requested, and current matching status.
-
-### Protected Admin Panel (`/admin/*`)
-- **Authentication (`/admin/login`):** HTTP-only cookie JWT authentication with `bcryptjs` password hashing and Edge + API middleware protection.
-- **Operational Dashboard (`/admin/dashboard`):** Live KPI summary cards, date-range filtering, time-series and distribution charts, quota utilization meters, system health indicators, and real-time Socket.IO updates.
-- **Service Management (`/admin/services`):** Create, edit, activate/deactivate, inspect providers/leads, and safely archive services with historical leads.
-- **Provider Management (`/admin/providers`, `/admin/providers/[id]`):** Manage partners, offered services, monthly quota bars, subscription status, and per-provider assignment/subscription history.
-- **Lead Management (`/admin/leads`, `/admin/leads/[id]`):** Search, filter, manually create leads, view step-by-step allocation timelines, retry pending allocations, or perform rule-checked manual 3-provider assignments/reassignments.
-- **Allocations & Rotation (`/admin/allocations`):** Inspect persistent `RotationState` cursors, assignment types (`mandatory`, `rotating`, `manual`), and pending queue recovery.
-- **Subscriptions & Payments (`/admin/subscriptions`, `/admin/payments`):** Initiate pending subscription renewals and inspect HMAC-verified webhook events.
-- **Notifications (`/admin/notifications`):** Outbox-pattern notification tracking with safe retry (never creates duplicate lead assignments).
-- **Testing Tools (`/admin/test-tools`):** Execute 1/10/20 simultaneous lead bursts, duplicate checks, inactive/quota-full edge cases, signed/tampered/duplicate webhooks, and recovery operations against live MongoDB records.
-- **Configuration (`/admin/settings`):** Configure per-service `AllocationRule` strategies and global `SystemSetting` options.
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="./docs/assets/icon-3d-engine.svg" width="52" alt="3-Provider Engine" /><br />
+      <b>3-Provider Engine</b><br />
+      <sub>Mandatory locks + persistent MongoDB round-robin rotation across eligible specialists.</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./docs/assets/icon-3d-acid.svg" width="52" alt="ACID Transactions" /><br />
+      <b>ACID Transactions</b><br />
+      <sub>Multi-document snapshot transactions with atomic quota reservation (max 10/month).</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./docs/assets/icon-3d-security.svg" width="52" alt="Security & Webhooks" /><br />
+      <b>HMAC &amp; Auth Guard</b><br />
+      <sub>Timing-safe SHA-256 webhook verification, idempotency keys &amp; HTTP-only admin JWTs.</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="./docs/assets/icon-3d-realtime.svg" width="52" alt="Live Admin Sync" /><br />
+      <b>Live Admin Sync</b><br />
+      <sub>Authenticated Socket.IO on Node/local + automatic 15s Serverless Auto-Sync on Vercel.</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## System Architecture
+## ACID Distribution & Quota Flow
 
-```text
-src/
-  app/
-    page.tsx                     # Public landing page
-    request-service/             # Public enquiry form
-    request-success/             # Enquiry confirmation screen
-    admin/
-      login/                     # Admin login page
-      (protected)/               # Auth-gated Admin Panel routes
-        dashboard/ services/ providers/ leads/ allocations/
-        subscriptions/ payments/ notifications/ test-tools/ settings/
-    api/                         # REST API route handlers
-  components/
-    ui/                          # Reusable enterprise UI primitives
-    layout/                      # Public headers & icon helpers
-    admin/                       # AdminShell (sidebar, breadcrumbs, Socket.IO)
-    charts/                      # Dashboard SVG/CSS analytics
-    forms/                       # PublicEnquiryForm
-  lib/
-    mongodb.ts                   # Connection cache, topology check, ACID transaction runner
-    auth.ts / jwt.ts             # Password hashing, HTTP-only cookie, Edge JWT verify
-    socket.ts                    # Authenticated Socket.IO emitter
-    validators.ts                # Zod schemas
-    rate-limit.ts                # Sliding-window request rate limiter
-  models/                        # 13 Mongoose schemas with strict compound unique indexes
-  repositories/                  # Query abstraction for Services, Providers, Leads
-  services/                      # Business logic (allocation, payment webhook, notifications, seed)
-  middleware/                    # API auth guard & standardized error handling
-  middleware.ts                  # Edge protection for /admin/* & /api/admin/*
-server.ts                        # Unified Next.js + authenticated Socket.IO HTTP entrypoint
-```
+<div align="center">
+  <img src="./docs/assets/transaction-flow-3d.svg" alt="Atomic MongoDB Transaction Pipeline" width="100%" />
+</div>
+
+| Service Rule | Mandatory | Rotating Pool | Output Guarantee |
+| :--- | :--- | :--- | :--- |
+| **Service 1** | `P1` | `P2`, `P3`, `P4` (pick 2) | **Exact 3 providers** (`P1+P2+P3` -> `P1+P3+P4` -> `P1+P4+P2`) |
+| **Service 2** | `P5` | `P6`, `P7`, `P8` (pick 2) | **Exact 3 providers** (`P5+P6+P7` -> `P5+P7+P8` -> `P5+P8+P6`) |
+| **Service 3** | `P1`, `P4` | `P2`, `P3`, `P5`–`P8` (pick 1) | **Exact 3 providers** (`P1+P4+P2` -> `P1+P4+P3` -> `P1+P4+P5`) |
+| **Custom Services** | Configurable | Dynamic active pool | Fair deterministic rotation up to 3 providers |
+
+> **Duplicate Guard:** Compound unique MongoDB index on `{ normalizedMobile, serviceId }` blocks duplicate submissions for the same service while allowing requests across different services.
 
 ---
 
-## MongoDB Setup & Replica Set Requirement
-
-Prowider uses **MongoDB multi-document ACID transactions** (`snapshot` read concern, `majority` write concern) for lead allocation, quota reservation, rotation updates, and payment webhook settlements.
-
-- **Production / Staging:** Use **MongoDB Atlas** (`mongodb+srv://...`), which provides replica-set transactions out of the box.
-- **Local Development:** Standalone `mongod` does not support multi-document transactions. Use the included local single-node replica-set helper (`rs0` on port `27018`):
+## Quick Start
 
 ```bash
-npm run db:local-rs
-```
-
-Keep that terminal running and configure `.env.local` with:
-```env
-MONGODB_URI=mongodb://127.0.0.1:27018/prowider?replicaSet=rs0
-```
-
-> **Note:** If you connect to a standalone MongoDB instance without `ALLOW_STANDALONE_FALLBACK=true`, Prowider explicitly raises `TRANSACTIONS_UNSUPPORTED` (`503`) rather than pretending writes are atomic.
-
----
-
-## Environment Variables
-
-Copy `.env.example` to `.env.local` and supply secure values:
-
-| Variable | Description |
-| --- | --- |
-| `MONGODB_URI` | MongoDB Atlas or local replica set URI |
-| `JWT_SECRET` | Secret (>= 16 chars; 64-char hex recommended) for admin JWTs |
-| `PAYMENT_WEBHOOK_SECRET` | HMAC-SHA256 shared secret (>= 16 chars) for payment webhooks |
-| `ADMIN_SEED_EMAIL` | Initial admin account email |
-| `ADMIN_SEED_PASSWORD` | Initial admin account password |
-| `ADMIN_SEED_NAME` | Initial admin display name |
-| `NEXT_PUBLIC_APP_URL` | Base URL (e.g. `http://localhost:3000`) |
-| `CORS_ALLOWED_ORIGINS` | Comma-separated allowed origins for CORS & Socket.IO |
-| `NEXT_PUBLIC_SOCKET_URL` | Optional external Socket.IO server URL for split Vercel + Render deployments |
-| `ALLOW_STANDALONE_FALLBACK` | Keep `false` in production; `true` only for non-transactional local dev |
-| `ENABLE_TEST_TOOLS` | `true` to enable `/api/admin/test-tools/*` endpoints |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Optional Nodemailer SMTP settings |
-
----
-
-## Installation & Local Development
-
-```bash
-# 1. Install dependencies
+# 1. Install dependencies & configure .env.local
 npm install
+cp .env.example .env.local
 
-# 2. Start local MongoDB replica set (if not using MongoDB Atlas)
+# 2. Optional: start local MongoDB replica set (skip if using MongoDB Atlas URI)
 npm run db:local-rs
 
-# 3. Seed initial admin, 3 services, 8 providers, allocation rules & rotation states
+# 3. Seed admin, 3 services, 8 providers, rules & rotation states (idempotent)
 npm run seed
 
-# 4. Start Next.js + Socket.IO server
+# 4. Launch Next.js + Socket.IO server
 npm run dev
 ```
 
-Visit:
-- Public Portal: `http://localhost:3000`
-- Public Enquiry Form: `http://localhost:3000/request-service`
-- Admin Login: `http://localhost:3000/admin/login`
+| Surface | Route | Purpose |
+| :--- | :--- | :--- |
+| **Public Portal** | `/` | Service showcase, allocation guarantees & routing overview |
+| **Customer Enquiry** | `/request-service` | Registration-free enquiry form + expandable live request tracker |
+| **Admin Console** | `/admin/login` | Protected dashboard, CRUD, allocations, webhooks & `/admin/test-tools` |
+| **Health Endpoint** | `/api/health` | Verifies MongoDB Atlas connection, replica-set ACID mode & runtime |
 
 ---
 
-## Seeding Initial Data
+## Deploy to Vercel + MongoDB Atlas
 
-`npm run seed` executes `src/services/seed.service.ts` idempotently:
-- Creates initial administrator from `ADMIN_SEED_EMAIL` / `ADMIN_SEED_PASSWORD` if absent.
-- Seeds `Service 1`, `Service 2`, `Service 3` (never overwrites admin edits on subsequent runs).
-- Seeds `P1`–`P8` with monthly lead quota `10` and active initial subscriptions:
-  - `P1`–`P4`: Service 1, Service 3
-  - `P5`–`P8`: Service 2, Service 3
-- Seeds initial `AllocationRule` and `RotationState` records per service.
+1. **MongoDB Atlas:** Allow **`0.0.0.0/0`** under **Security -> Network Access** and use your replica-set `MONGODB_URI`.
+2. **Vercel Env Vars:** Add `MONGODB_URI`, `JWT_SECRET`, `PAYMENT_WEBHOOK_SECRET`, `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD`, `ADMIN_SEED_NAME`, `AUTO_SEED_ON_EMPTY=true`, `ALLOW_STANDALONE_FALLBACK=false`, `ENABLE_TEST_TOOLS=true`. *(Vercel domain & `NEXT_PUBLIC_SOCKET_ENABLED=false` are auto-configured in `next.config.ts`.)*
+3. **Verify:** Visit `https://<your-app>.vercel.app/api/health` (`replicaSetTransactions: true`).
+4. **Full WebSockets Option:** Deploy `npm run build` + `npm start` (`server.ts`) on Render / Railway.
 
 ---
 
-## Lead Distribution Algorithm
+## Technical Reference
 
-Every valid enquiry must be allocated to **exactly 3 providers** (`REQUIRED_PROVIDERS_PER_LEAD = 3`):
+<details>
+<summary><b>13 MongoDB Models &amp; Project Structure</b></summary>
 
-- **Service 1 (`allocateService1Lead`):** Mandatory `[P1]` + **2** rotating from `[P2, P3, P4]` -> `(P1,P2,P3)`, `(P1,P3,P4)`, `(P1,P4,P2)`...
-- **Service 2 (`allocateService2Lead`):** Mandatory `[P5]` + **2** rotating from `[P6, P7, P8]` -> `(P5,P6,P7)`, `(P5,P7,P8)`, `(P5,P8,P6)`...
-- **Service 3 (`allocateService3Lead`):** Mandatory `[P1, P4]` + **1** rotating from `[P2, P3, P5, P6, P7, P8]` -> `(P1,P4,P2)`, `(P1,P4,P3)`, `(P1,P4,P5)`...
-- **Custom Services (`allocateCustomServiceLead`):** Any admin-created Service 4+ dynamically selects up to 3 eligible providers via persistent round-robin rotation.
+- **Models (`src/models/`):** `Admin`, `Service`, `Provider`, `Lead`, `LeadAssignment`, `AllocationRule`, `RotationState`, `Subscription`, `Payment`, `PaymentEvent`, `Notification`, `AuditLog`, `SystemSetting`
+- **Core Services (`src/services/`):** `allocation.service.ts`, `lead.service.ts`, `provider.service.ts`, `service.service.ts`, `payment.service.ts`, `notification.service.ts`, `dashboard.service.ts`, `seed.service.ts`, `audit.service.ts`
+- **Infrastructure (`src/lib/`):** `mongodb.ts` (ACID transaction runner & Atlas pool cache), `jwt.ts` / `auth.ts` (HTTP-only cookies + Edge verification), `socket.ts`, `validators.ts`, `rate-limit.ts`
 
-### Eligibility & Mandatory Failure Rules
-Before assignment, `checkProviderEligibility` verifies:
-1. Provider exists and is not archived/deleted.
-2. Provider `isActive === true`.
-3. Provider offers the requested service.
-4. Provider subscription is `active` (and unexpired) when `requireActiveSubscription` is enabled.
-5. `leadsReceivedThisMonth < monthlyLeadQuota`.
-6. Provider is not already assigned to the lead.
+</details>
 
-If a **mandatory provider** is inactive, unsubscribed, or quota-exhausted (or fewer than 3 eligible providers exist):
-- **No partial allocation is created.**
-- **No mandatory provider is silently substituted.**
-- The lead is saved as `Pending Allocation` with an explicit `pendingReason` for retry recovery.
+<details>
+<summary><b>REST API Endpoints</b></summary>
 
----
+- **Public:** `GET /api/services` • `POST /api/leads` • `GET /api/leads` • `GET /api/leads/:ref` • `GET /api/health`
+- **Auth:** `POST /api/admin/login` • `POST /api/admin/logout` • `GET /api/admin/me`
+- **Admin CRUD & Engine:** `/api/admin/services` • `/api/admin/providers` • `/api/admin/leads` • `POST /api/admin/leads/:id/allocate` • `POST /api/admin/leads/:id/retry-allocation` • `GET /api/admin/allocations` • `/api/admin/settings`
+- **Telemetry, Billing & Recovery:** `/api/admin/dashboard/(stats|charts|recent-activity)` • `POST /api/subscribe` • `POST /api/webhook/payment-success` • `/api/admin/subscriptions` • `/api/admin/payments` • `/api/admin/notifications` • `/api/admin/test-tools/*`
 
-## Concurrency & Transaction Safety
+</details>
 
-1. **Duplicate Enquiry Prevention:** Enforced at MongoDB level via unique compound index `{ normalizedMobile: 1, serviceId: 1 }` on `Lead`.
-2. **Duplicate Assignment Prevention:** Enforced at MongoDB level via unique compound index `{ leadId: 1, providerId: 1 }` on `LeadAssignment`.
-3. **ACID Multi-Document Transactions:** Quota increments, `LeadAssignment` creation, `RotationState` cursor/version advancement, `Lead` status transition, `Notification` outbox creation, and `AuditLog` persistence commit inside a single `session.withTransaction(...)` block.
-4. **Atomic Quota Reservation:** Each provider update uses:
-   ```ts
-   Provider.findOneAndUpdate(
-     { _id, isActive: true, isDeleted: false, $expr: { $lt: ["$leadsReceivedThisMonth", "$monthlyLeadQuota"] } },
-     { $inc: { leadsReceivedThisMonth: 1 } }
-   )
-   ```
-   guaranteeing a provider can never exceed their monthly quota of `10` even under simultaneous burst load.
-
----
-
-## Payment Webhook Security
-
-- **Signature Verification:** `POST /api/webhook/payment-success` verifies `x-prowider-signature` (`sha256=<hmac>`) against raw request body bytes using `crypto.timingSafeEqual`.
-- **Idempotency:** `PaymentEvent.eventId` carries a unique index, and settled payments (`payment.status === "succeeded"`) reject subsequent replays with HTTP `409` so quotas are never reset more than once.
-- **Audit Trail:** Invalid signatures (`401`), failed payments (`200`), amount mismatches (`422`), and duplicate events (`409`) are persisted in `PaymentEvent` and `AuditLog`.
-
----
-
-## Database Schema
-
-13 Mongoose models in `src/models/`:
-`Admin`, `Service`, `Provider`, `Lead`, `LeadAssignment`, `AllocationRule`, `RotationState`, `Subscription`, `Payment`, `PaymentEvent`, `Notification`, `AuditLog`, `SystemSetting`.
-
----
-
-## REST API Reference
-
-### Authentication
-- `POST /api/admin/login` — Authenticate admin and set HTTP-only JWT cookie
-- `POST /api/admin/logout` — Clear session cookie
-- `GET /api/admin/me` — Current authenticated admin profile
-
-### Public Endpoints
-- `GET /api/services` — List active services
-- `POST /api/leads` — Submit enquiry and execute automatic distribution
-- `GET /api/leads/:ref` — Fetch safe non-sensitive status by `leadCode`
-
-### Protected Admin Endpoints
-- `GET/POST /api/admin/services`, `GET/PATCH/DELETE /api/admin/services/:id`
-- `GET/POST /api/admin/providers`, `GET/PATCH/DELETE /api/admin/providers/:id`
-- `GET/POST /api/admin/leads`, `GET/PATCH /api/admin/leads/:id`
-- `POST /api/admin/leads/:id/allocate` (rule-enforced manual assignment/reassignment)
-- `POST /api/admin/leads/:id/retry-allocation`
-- `GET /api/admin/allocations`
-- `GET/PATCH /api/admin/settings`
-- `GET /api/admin/dashboard/stats`, `/charts`, `/recent-activity`
-- `POST /api/subscribe`, `GET /api/admin/subscriptions`, `GET /api/admin/payments`
-- `POST /api/webhook/payment-success` (HMAC-verified webhook endpoint)
-- `GET /api/admin/notifications`, `POST /api/admin/notifications/:id/retry`
-- `POST /api/admin/test-tools/generate-lead`, `/generate-bulk-leads`, `/simulate-payment`, `/simulate-webhook`, `/toggle-provider`, `/retry-all`, `GET /api/admin/test-tools/provider-quotas`
-
----
-
-## Testing
-
-Run automated Vitest integration, concurrency, and webhook security suites (automatically spins up an ephemeral local MongoDB 8.x replica set unless `MONGODB_TEST_URI` is provided):
+<details>
+<summary><b>Verification &amp; Concurrency Testing</b></summary>
 
 ```bash
-npm test
+npm run lint        # ESLint verification
+npx tsc --noEmit    # Strict TypeScript check
+npm test            # Vitest integration, 20x concurrency & HMAC webhook suites
 ```
 
-Interactive testing is also available in the UI at `/admin/test-tools`.
-
----
-
-## Deployment
-
-### Vercel Serverless + MongoDB Atlas (Recommended Quick Cloud Deploy)
-1. Provision a **MongoDB Atlas** cluster (M0+ replica set for ACID transactions) and obtain `MONGODB_URI`.
-2. Import the repository into **Vercel** (Next.js App Router auto-detected, `npm run build`).
-3. Configure Environment Variables in Vercel:
-   - `MONGODB_URI` (MongoDB Atlas connection string)
-   - `JWT_SECRET` (strong 32+ char secret)
-   - `PAYMENT_WEBHOOK_SECRET` (strong 32+ char secret)
-   - `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD`, `ADMIN_SEED_NAME`
-   - `AUTO_SEED_ON_EMPTY=true` (seeds an empty database automatically on first request, or run `npm run seed` once locally against Atlas)
-   - `NEXT_PUBLIC_APP_URL` and `CORS_ALLOWED_ORIGINS` (`https://your-project.vercel.app`)
-   - `ALLOW_STANDALONE_FALLBACK=false`
-   - `ENABLE_TEST_TOOLS=true` (if keeping `/admin/test-tools` active in production)
-4. On Vercel builds without `NEXT_PUBLIC_SOCKET_URL`, Socket.IO client attempts are automatically disabled (zero `/socket.io` 404 console errors) and the Admin Dashboard runs in **Serverless Auto-Sync (15s)** polling mode.
-5. Verify deployment health at `GET /api/health`.
-
-### Unified Node.js Deployment (Render / Railway / Fly.io — Full WebSockets)
-1. Provision a **MongoDB Atlas** cluster and obtain `MONGODB_URI`.
-2. Deploy this repository as a Node.js web service with:
-   - Build command: `npm install && npm run build`
-   - Start command: `npm start` (runs `server.ts` hosting Next.js + APIs + Socket.IO on `PORT`)
-3. Set all environment variables from `.env.example` and run `npm run seed` once (or set `AUTO_SEED_ON_EMPTY=true`).
+</details>
