@@ -15,6 +15,8 @@ export class TransactionUnsupportedError extends Error {
 interface MongooseGlobalCache {
   conn: Mongoose | null;
   promise: Promise<Mongoose> | null;
+  autoSeedDone: boolean;
+  autoSeedPromise: Promise<void> | null;
   txSupported: boolean | null;
   topologySummary: {
     isReplicaSet: boolean;
@@ -32,6 +34,8 @@ const cached: MongooseGlobalCache =
   globalThis.__prowiderMongooseCache ?? {
     conn: null,
     promise: null,
+    autoSeedDone: false,
+    autoSeedPromise: null,
     txSupported: null,
     topologySummary: null,
   };
@@ -63,9 +67,40 @@ function ensureSrvDnsOnLoopbackHost(uri: string): void {
   }
 }
 
+async function runAutoSeedOnce(): Promise<void> {
+  const shouldAutoSeed =
+    (process.env.NODE_ENV !== "production" && process.env.NODE_ENV !== "test") ||
+    process.env.AUTO_SEED_ON_EMPTY === "true";
+
+  if (
+    !shouldAutoSeed ||
+    !process.env.ADMIN_SEED_EMAIL ||
+    !process.env.ADMIN_SEED_PASSWORD
+  ) {
+    return;
+  }
+
+  try {
+    const { Admin } = await import("@/models/Admin");
+    const count = await Admin.estimatedDocumentCount();
+    if (count === 0) {
+      const { seedDatabase } = await import("@/services/seed.service");
+      await seedDatabase();
+      console.log("[prowider] Auto-seeded initial admin, services, and providers.");
+    }
+  } catch (err) {
+    console.warn("[prowider] Auto-seed check skipped:", err);
+  }
+}
+
 export async function connectToDatabase(): Promise<Mongoose> {
   if (cached.conn && mongoose.connection.readyState === 1) {
     return cached.conn;
+  }
+
+  if (mongoose.connection.readyState !== 1 && mongoose.connection.readyState !== 2) {
+    cached.conn = null;
+    cached.promise = null;
   }
 
   if (!cached.promise) {
@@ -82,39 +117,30 @@ export async function connectToDatabase(): Promise<Mongoose> {
         serverSelectionTimeoutMS: 8000,
         socketTimeoutMS: 45000,
       });
+      cached.conn = conn;
       cached.txSupported = null;
       cached.topologySummary = null;
-
-      const shouldAutoSeed =
-        (process.env.NODE_ENV !== "production" && process.env.NODE_ENV !== "test") ||
-        process.env.AUTO_SEED_ON_EMPTY === "true";
-
-      if (
-        shouldAutoSeed &&
-        process.env.ADMIN_SEED_EMAIL &&
-        process.env.ADMIN_SEED_PASSWORD
-      ) {
-        try {
-          const { Admin } = await import("@/models/Admin");
-          const count = await Admin.estimatedDocumentCount();
-          if (count === 0) {
-            const { seedDatabase } = await import("@/services/seed.service");
-            await seedDatabase();
-            console.log("[prowider] Auto-seeded initial admin, services, and providers.");
-          }
-        } catch (err) {
-          console.warn("[prowider] Auto-seed check skipped:", err);
-        }
-      }
-
       return conn;
     })().catch((err) => {
       cached.promise = null;
+      cached.conn = null;
       throw err;
     });
   }
 
   cached.conn = await cached.promise;
+
+  // Run optional one-time auto-seed AFTER `cached.conn` is set so nested
+  // `connectToDatabase()` calls inside `seedDatabase()` return immediately.
+  if (!cached.autoSeedDone) {
+    if (!cached.autoSeedPromise) {
+      cached.autoSeedPromise = runAutoSeedOnce().finally(() => {
+        cached.autoSeedDone = true;
+      });
+    }
+    await cached.autoSeedPromise;
+  }
+
   return cached.conn;
 }
 
@@ -195,6 +221,8 @@ export async function runInTransaction<T>(
 export function resetCachedMongoState(): void {
   cached.conn = null;
   cached.promise = null;
+  cached.autoSeedDone = false;
+  cached.autoSeedPromise = null;
   cached.txSupported = null;
   cached.topologySummary = null;
 }

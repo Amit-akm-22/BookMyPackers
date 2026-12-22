@@ -20,8 +20,22 @@ export async function requireAdmin(request: NextRequest): Promise<AdminTokenPayl
 }
 
 export function applyCorsHeaders(headers: Headers, origin: string | null): void {
-  const allowedRaw = process.env.CORS_ALLOWED_ORIGINS || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
-  const allowed = allowedRaw.split(",").map((s) => s.trim()).filter(Boolean);
+  const autoVercelOrigins = [
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "",
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "",
+  ].filter(Boolean);
+
+  const allowedRaw =
+    process.env.CORS_ALLOWED_ORIGINS ||
+    process.env.NEXT_PUBLIC_APP_URL ||
+    autoVercelOrigins.join(",") ||
+    "http://localhost:3000";
+  const allowed = allowedRaw
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
   if (origin && (allowed.includes(origin) || allowed.includes("*"))) {
     headers.set("Access-Control-Allow-Origin", origin);
     headers.set("Access-Control-Allow-Credentials", "true");
